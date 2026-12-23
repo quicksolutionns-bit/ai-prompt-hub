@@ -11,7 +11,7 @@ Daily Challenge, User Gallery). Nav links every section; mobile has a scrollable
 - Before going live: replace `https://your-domain.example/` in the canonical / OG / JSON-LD tags with the real domain, and add a real `og-image.png`.
 
 ## Features
-- **82 ready prompts** — Boys 16, Girls 22, Couple 8, Eid 8, Wedding 7, DP 7, Professional 7, Funny 7.
+- **94 ready prompts** — Boys 21, Girls 29, Couple 8, Eid 8, Wedding 7, DP 7, Professional 7, Funny 7.
   Each has title, category, style tags, full copy-paste prompt with a face-lock line
   ("Keep the exact same face… do not change the face"), trend score and copy count.
 - Search + category filter (incl. ♥ Saved) + sort (Trending / New / Most copied / A–Z).
@@ -59,7 +59,7 @@ Daily Challenge, User Gallery). Nav links every section; mobile has a scrollable
   (390×844 @2x), `screenshot-builder.png`, `screenshot-prompt-page.png`.
 
 ## Admin Panel (`admin.html`)
-- Open `admin.html` on the same domain as `index.html`. First visit seeds the 83 prompts
+- Open `admin.html` on the same domain as `index.html`. First visit seeds the 94 prompts
   by reading `index.html`; after that the admin copy in localStorage (`aph_prompts`,
   `aph_categories`, `aph_ads`, `aph_settings`) is what the main site renders.
 - Tabs: Dashboard stats (local counts; visitor stats placeholder), Prompts
