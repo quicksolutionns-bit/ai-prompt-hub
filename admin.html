@@ -581,6 +581,45 @@ let anaRange=14;
 const dayStr=(off=0)=>{const d=new Date();d.setDate(d.getDate()-off);
   return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 function statsAll(){return store.get("stats",{})}
+const APH_FIREBASE={projectId:"ns-it-student-platform",apiKey:"AIzaSyBgnAoVsvui4XmqxCnaOuYcoTy2LfDHt3U"};
+let liveStats=null,liveLoading=false;
+function blankDay(){return{visitors:[],sessions:0,pageviews:0,copies:0,shares:0,saves:0,views:0,searches:0,builder:0,captions:0,devices:{},sources:{},cats:{},copiesBy:{},hours:Array(24).fill(0)}}
+async function fetchLiveStats(){
+  if(liveLoading)return;liveLoading=true;
+  try{
+    const out={};let token="",pages=0;
+    while(pages<10){
+      const url="https://firestore.googleapis.com/v1/projects/"+APH_FIREBASE.projectId+
+        "/databases/(default)/documents/aph_events?pageSize=1000&key="+encodeURIComponent(APH_FIREBASE.apiKey)+
+        (token?"&pageToken="+encodeURIComponent(token):"");
+      const r=await fetch(url);if(!r.ok)throw new Error("http "+r.status);
+      const j=await r.json();pages++;
+      (j.documents||[]).forEach(doc=>{
+        const f=doc.fields||{},g=k=>(f[k]&&(f[k].stringValue??f[k].integerValue??f[k].booleanValue));
+        const day=g("day"),type=g("type");if(!day||!type)return;
+        const d=out[day]||(out[day]=blankDay());
+        const ts=+g("ts")||0;if(ts)d.hours[new Date(ts).getHours()]++;
+        if(type==="pageview"){d.pageviews++;
+          const vid=g("vid");if(vid&&!d.visitors.includes(vid))d.visitors.push(vid);
+          if(g("newSession")){d.sessions++;
+            const dv=g("device")||"Desktop";d.devices[dv]=(d.devices[dv]||0)+1;
+            const sc=g("source")||"Direct";d.sources[sc]=(d.sources[sc]||0)+1;}}
+        else if(type==="copy"){d.copies++;
+          const pid=g("promptId");if(pid!=null)d.copiesBy[pid]=(d.copiesBy[pid]||0)+1;
+          const cat=g("cat");if(cat)d.cats[cat]=(d.cats[cat]||0)+1;}
+        else if(type==="share")d.shares++;
+        else if(type==="save")d.saves++;
+        else if(type==="view")d.views++;
+        else if(type==="search")d.searches++;
+        else if(type==="builder")d.builder++;
+        else if(type==="caption")d.captions++;
+      });
+      token=j.nextPageToken||"";if(!token)break;
+    }
+    liveStats=out;renderAnalytics();
+  }catch(e){/* keep local stats */}
+  liveLoading=false;
+}
 function dayData(stats,k){const d=stats[k]||{};
   return{visitors:d.visitors||[],sessions:d.sessions||0,pageviews:d.pageviews||0,copies:d.copies||0,
   shares:d.shares||0,saves:d.saves||0,views:d.views||0,searches:d.searches||0,builder:d.builder||0,
@@ -633,7 +672,7 @@ function drawChart(rows){
   x.fillStyle=light?"#334155":"#e5e7eb";x.fillText("Copy",pad.l+97,11);
 }
 function renderAnalytics(){
-  const stats=statsAll();
+  const stats=liveStats||statsAll();
   const rows=[];
   for(let i=anaRange-1;i>=0;i--){const k=dayStr(i),d=dayData(stats,k);
     rows.push({date:k,visitors:d.visitors.length,sessions:d.sessions,pageviews:d.pageviews,
@@ -652,7 +691,7 @@ function renderAnalytics(){
   $("#anaGrid").innerHTML=cards.map(([v,l,d])=>`<div class="stat"><b>${fmt(v)}</b><span>${l}</span><br>${d}</div>`).join("");
   const hasData=rows.some(r=>r.pageviews>0);
   $("#statsNote").innerHTML=hasData
-    ?"Tracking cholche ✅ Main site e keu dhukle/copy korle ekhane count hobe (ei browser er data). Sob visitor er jonno Settings → Firebase."
+    ?liveStats?"Live tracking cholche ✅ Sob visitor er real count (Firebase theke).":"Tracking cholche ✅ Live data load hocche…"
     :"Ekhono tracking data nai. Main site ta ekbar khule copy kore eshe Refresh dao — count dekhabe. Chart test korte Demo Data bosao.";
   $("#demoNote").style.display=store.get("stats_demo",false)?"block":"none";
   drawChart(rows);
@@ -681,11 +720,11 @@ function renderAnalytics(){
   if(dg){dg.innerHTML=[[today.visitors,"👥 Ajker visitor"],[today.pageviews,"👀 Pageview"],
     [today.copies,"📋 Copy"],[sum(r=>r.visitors),"👥 "+anaRange+" diner visitor"]]
     .map(([v,l])=>`<div class="stat"><b>${fmt(v)}</b><span>${l}</span></div>`).join("");
-    $("#dashVisitorNote").textContent=hasData?"Live local tracking theke real count (ei browser).":"Tracking shuru hoise — main site khulle count asbe.";}
+    $("#dashVisitorNote").textContent=hasData?"Live sob visitor er real count (Firebase).":"Tracking shuru hoise — main site khulle count asbe.";}
 }
 $$(".rangeBtn").forEach(b=>b.onclick=()=>{anaRange=+b.dataset.range;
   $$(".rangeBtn").forEach(x=>x.classList.toggle("on",x===b));renderAnalytics()});
-$("#refreshStats").onclick=()=>{renderAnalytics();toast("↻ Stats refresh hoise")};
+$("#refreshStats").onclick=()=>{fetchLiveStats();renderAnalytics();toast("↻ Stats refresh hoise")};
 $("#csvStats").onclick=()=>{
   const stats=statsAll();let csv="date,visitors,sessions,pageviews,copies,shares,saves,searches\n";
   for(let i=89;i>=0;i--){const k=dayStr(i),d=dayData(stats,k);
@@ -725,7 +764,8 @@ function clearStats(demoOnly){
 $("#clearDemo").onclick=()=>clearStats(true);
 $("#clearStats").onclick=()=>{if(confirm("Sob stats muche felba?"))clearStats(false)};
 window.addEventListener("storage",e=>{if(e.key==="aph_stats")renderAnalytics()});
-setInterval(()=>{const p=document.querySelector('[data-pane="analytics"]');
+fetchLiveStats();
+setInterval(()=>{fetchLiveStats();const p=document.querySelector('[data-pane="analytics"]');
   if(p&&p.style.display!=="none")renderAnalytics()},30000);
 window.addEventListener("resize",()=>{const p=document.querySelector('[data-pane="analytics"]');
   if(p&&p.style.display!=="none")renderAnalytics()});

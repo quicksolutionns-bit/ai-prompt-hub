@@ -496,7 +496,7 @@ function injectAdCode(el,code){
      views,searches,builder,captions,devices:{},sources:{},cats:{},copiesBy:{},hours:[24]} }
    Firebase: fill APH_FIREBASE (or admin Settings on this browser) + Firestore rules allow
    create on aph_events; events then also POST to Firestore REST. No personal data sent. */
-const APH_FIREBASE={enabled:false,projectId:"",apiKey:""};
+const APH_FIREBASE={enabled:true,projectId:"ns-it-student-platform",apiKey:"AIzaSyBgnAoVsvui4XmqxCnaOuYcoTy2LfDHt3U"};
 (function(){
   const dayKey=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
   const rid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
@@ -535,7 +535,7 @@ const APH_FIREBASE={enabled:false,projectId:"",apiKey:""};
     const c=firebaseCfg(); if(!c.enabled||!c.projectId||!c.apiKey)return;
     const fields={type:{stringValue:type},day:{stringValue:dayKey()},
       ts:{integerValue:String(Date.now())},device:{stringValue:device},
-      source:{stringValue:src},vid:{stringValue:vid}};
+      source:{stringValue:src},vid:{stringValue:vid},sid:{stringValue:String(sid||"")},newSession:{booleanValue:!!newSession}};
     if(data&&data.cat)fields.cat={stringValue:String(data.cat).slice(0,40)};
     if(data&&data.id!=null)fields.promptId={integerValue:String(+data.id||0)};
     try{fetch("https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(c.projectId)+
