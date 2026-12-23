@@ -11,7 +11,7 @@ Daily Challenge, User Gallery). Nav links every section; mobile has a scrollable
 - Before going live: replace `https://your-domain.example/` in the canonical / OG / JSON-LD tags with the real domain, and add a real `og-image.png`.
 
 ## Features
-- **79 ready prompts** — Boys 25, Girls 54. Demo prompts (old id 1–60) deleted; real picture prompts keep their original ids 61–139.
+- **80 ready prompts** — Boys 25, Girls 54. Demo prompts (old id 1–60) deleted; real picture prompts keep their original ids 61–139.
   Each has title, category, style tags, full copy-paste prompt with a face-lock line
   ("Keep the exact same face… do not change the face"), trend score and copy count.
 - Search + category filter (incl. ♥ Saved) + sort (Trending / New / Most copied / A–Z).
