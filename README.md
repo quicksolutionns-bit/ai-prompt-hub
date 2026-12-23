@@ -1,0 +1,59 @@
+# AI Prompt Hub — Professional
+
+English-first AI photo prompt hub (single-file static site) with a Romanized Bangla guide.
+Built for reel traffic: the first screen shows the clear headline **"AI Photo Prompt — Copy-Paste Free"**,
+search, all 8 category chips, and feature tiles (Trending, Prompt Builder, Captions, Image → Prompt,
+Daily Challenge, User Gallery). Nav links every section; mobile has a scrollable top nav + bottom bar.
+
+## Open / Deploy
+- Open `index.html` in any browser — no server, no build, no CDN, works offline.
+- Deploy: drag the folder into **Vercel** (static) or `vercel deploy` from this folder. No config needed.
+- Before going live: replace `https://your-domain.example/` in the canonical / OG / JSON-LD tags with the real domain, and add a real `og-image.png`.
+
+## Features
+- **60 ready prompts** — Boys 8, Girls 8, Couple 8, Eid 8, Wedding 7, DP 7, Professional 7, Funny 7.
+  Each has title, category, style tags, full copy-paste prompt with a face-lock line
+  ("Keep the exact same face… do not change the face"), trend score and copy count.
+- Search + category filter (incl. ♥ Saved) + sort (Trending / New / Most copied / A–Z).
+- **Trending Today** (top 4 by trend score) directly below the hero.
+- **Prompt detail modal**: before/after drag slider (CSS gradient placeholders, labelled — no fake
+  real photos), copy / share (Web Share API + copy fallback) / save favourites (localStorage),
+  Bangla 3 steps, similar prompts.
+- **Daily Challenge**: style rotates by date, live countdown to midnight, steps, submit form
+  (entries stored in localStorage per day).
+- **User Gallery**: grid with like buttons, submit form (name, style, photo upload resized
+  on-device or photo link) stored in localStorage. Sample cards are labelled gradient placeholders.
+- **Image → Prompt (Basic)**: upload a photo; on-device canvas analysis of dominant colours,
+  brightness/mood, warm/cool tones and orientation + subject/style selects → generated prompt.
+- **Preview Filter**: upload photo, apply B&W / Retro / Cinematic / Vivid / Soft, download preview PNG.
+- **Prompt Builder**: subject + style + outfit + background + mood + ratio, Surprise Me, copy.
+- **Caption Generator**: Attitude / Romantic / Eid / Funny, English + Banglish + hashtags, copy.
+- **Bangla Guide**: 4 steps in Romanized Bangla.
+- **SEO**: title, meta description, robots, canonical placeholder, Open Graph + Twitter cards,
+  JSON-LD `WebSite` (with SearchAction) + `ItemList`, semantic headings.
+- **Ad placeholders only** (clearly labelled): Social Bar note below Trending, Native below the
+  prompt grid and below the modal copy button, voluntary SmartLink "Support Us" button.
+  No real ad code; the Copy button is never gated or delayed by ads.
+- Telegram / WhatsApp channel CTA placeholders (`#` links, toast "coming soon").
+- Footer safety/privacy note. Mobile-first premium design, bottom nav on phones.
+
+## Honest limits
+- **Image → Prompt is basic** — no AI API. It only reads colours/brightness/orientation in the
+  browser and combines them with the user's subject/style choices; it cannot recognise people,
+  outfits or scenes.
+- **Gallery & Daily Challenge are localStorage-only** — posts, likes and entries live on the
+  visitor's own device and are not shared publicly until a backend (e.g. Firebase) is added.
+  Uploaded photos never leave the device.
+- Before/after previews and gallery samples are **gradient placeholders**, not real photos —
+  replace with real example images per prompt for higher conversion.
+- Trend scores / copy counts are seeded values (local copies add on top); real analytics need a backend.
+- Ad slots and channel links are placeholders — add Adsterra code and real Telegram/WhatsApp
+  links only when ready, keeping copy free.
+
+## Verified (2026-12-23)
+- Prompt count 60 (≥50), face-lock line in all 60, JS `node --check` OK, JSON-LD valid.
+- Headless Chromium: 60 cards + 4 trending rendered, countdown live; 15/15 interaction tests pass
+  (hero chip filter, search, builder, captions, image-to-prompt, modal, before/after slider,
+  save, gallery like/submit, challenge submit, filters) + copy-button toast/copy-count test.
+- Screenshots: `screenshot.png` / `screenshot-desktop.png` (1280×900), `screenshot-mobile.png`
+  (390×844 @2x), `screenshot-builder.png`, `screenshot-prompt-page.png`.
