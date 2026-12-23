@@ -119,6 +119,7 @@ section{padding:20px 0}.head{margin-bottom:10px}.head p{margin:2px 0 0}
 
 <section id="trending"><div class="wrap">
 <div class="head"><div><h2>🔥 Viral Pic + Prompt</h2><p class="muted">Pochonder pic e <b>Copy</b> tap koro 👇</p></div><a class="btn light sm" href="#prompts">Sob 118 →</a></div>
+<div class="ad" role="note" data-ad-slot="nativeTop" style="overflow:hidden;margin:0 0 18px"></div>
 <div class="grid" id="trendGrid"></div>
 <div class="ad" role="note" data-ad-slot="socialBar">AD PLACEHOLDER — Social Bar<small>Adsterra Social Bar code goes here later. No real ad code in this version. Copy button is never gated by ads.</small></div>
 </div></section>
@@ -466,7 +467,8 @@ function injectAdCode(el,code){
   const DEFAULT_ADS={
     socialBar:'<script data-cfasync="false" src="https://bauval.org/14/99be6cd07454d2ce4b3d6545f0d31ac3"><\/script>',
     native:'<script>atOptions={\'key\':\'81b10270484332643b281118e5077330\',\'format\':\'iframe\',\'height\':90,\'width\':728,\'params\':{}};<\/script><script data-cfasync="false" src="https://bauval.org/22/81b10270484332643b281118e5077330"><\/script>',
-    popunder:'<script data-cfasync="false" src="https://abscloud.org/1/2a1bc788ac68007d73d8881fa5d8cea9"><\/script>',
+    popunder:'', /* paused: fired 3x in test; re-add after Adsterra frequency cap 1/24h set */
+    nativeTop:'<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/371dc5109ad3285b15942f777353ce56"><\/script><div id="container-371dc5109ad3285b15942f777353ce56"></div>',
     smartlinkUrl:'https://araplhn.org/4/815a21e4aa78e4a329f2082fde90dd23',
     smartlinkLabel:'♥ Support Us (optional)'};
   const ads=Object.assign({},DEFAULT_ADS,ADMIN_ADS||{});
@@ -482,6 +484,7 @@ function injectAdCode(el,code){
   if(ads.enabled!==false){
     injectAdCode(document.querySelector('[data-ad-slot="socialBar"]'),ads.socialBar);
     injectAdCode(document.querySelector('[data-ad-slot="native"]'),ads.native);
+    injectAdCode(document.querySelector('[data-ad-slot="nativeTop"]'),ads.nativeTop);
     injectAdCode(document.querySelector('[data-ad-slot="nativeModal"]'),ads.nativeModal||ads.native);
     if(ads.popunder){try{const dk=new Date().toDateString();
       if(localStorage.getItem("aph_pop_day")!==dk){localStorage.setItem("aph_pop_day",dk);
