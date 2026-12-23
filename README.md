@@ -11,7 +11,7 @@ Daily Challenge, User Gallery). Nav links every section; mobile has a scrollable
 - Before going live: replace `https://your-domain.example/` in the canonical / OG / JSON-LD tags with the real domain, and add a real `og-image.png`.
 
 ## Features
-- **94 ready prompts** — Boys 21, Girls 29, Couple 8, Eid 8, Wedding 7, DP 7, Professional 7, Funny 7.
+- **97 ready prompts** — Boys 21, Girls 32, Couple 8, Eid 8, Wedding 7, DP 7, Professional 7, Funny 7.
   Each has title, category, style tags, full copy-paste prompt with a face-lock line
   ("Keep the exact same face… do not change the face"), trend score and copy count.
 - Search + category filter (incl. ♥ Saved) + sort (Trending / New / Most copied / A–Z).

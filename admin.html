@@ -292,7 +292,7 @@ canvas.chart{width:100%;height:260px;display:block}
 </div>
 <hr style="border-color:#262b45;margin:22px 0">
 <h3>♻️ Reset</h3>
-<p class="muted small">Reset dile admin change muche site er original 94 prompt ferot asbe.</p>
+<p class="muted small">Reset dile admin change muche site er original 97 prompt ferot asbe.</p>
 <button class="btn red" id="resetBtn">Reset All Admin Changes</button>
 </div></section>
 </main>
@@ -554,7 +554,7 @@ $("#importFile").addEventListener("change",e=>{
   e.target.value="";
 });
 $("#resetBtn").onclick=()=>{
-  if(!confirm("Sob admin change muche original 94 prompt ferot anba?"))return;
+  if(!confirm("Sob admin change muche original 97 prompt ferot anba?"))return;
   ["prompts","categories","ads","settings"].forEach(k=>store.del(k));
   toast("♻️ Reset hoise — page reload hocche");
   setTimeout(()=>location.reload(),700);
