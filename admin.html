@@ -187,7 +187,7 @@ canvas.chart{width:100%;height:260px;display:block}
 <input type="hidden" id="eId">
 <div class="cols">
 <div>
-<label>Title *</label><input type="text" id="eTitle" maxlength="90" placeholder="e.g. Eid Moon Night DP">
+<label>Title *</label><input type="text" id="eTitle" maxlength="90" placeholder="e.g. Beach Sunset Collage Boy">
 <label>Category</label><select id="eCat"></select>
 <label>Tags (comma diye)</label><input type="text" id="eTags" placeholder="eid, moon, dp">
 <div class="cols">
@@ -292,7 +292,7 @@ canvas.chart{width:100%;height:260px;display:block}
 </div>
 <hr style="border-color:#262b45;margin:22px 0">
 <h3>♻️ Reset</h3>
-<p class="muted small">Reset dile admin change muche site er original 97 prompt ferot asbe.</p>
+<p class="muted small">Reset dile admin change muche site er original 53 prompt ferot asbe.</p>
 <button class="btn red" id="resetBtn">Reset All Admin Changes</button>
 </div></section>
 </main>
@@ -319,9 +319,13 @@ function markDirty(){dirty=true;$("#dirtyPill").style.display="inline-block"}
 /* Seed prompts from main site if admin never saved */
 async function seed(){
   if(prompts&&prompts.length){
+    prompts=prompts.filter(x=>x&&x.id>60);
     try{const html=await (await fetch("index.html")).text();const m=html.match(/const (?:DEFAULT_PROMPTS|PROMPTS)=(\[.*?\]);\nconst/s);
-      if(m){const defs=JSON.parse(m[1]);const add=defs.filter(d=>d.id>60&&!prompts.some(x=>x.id===d.id));
-        if(add.length){prompts=[...add,...prompts];store.set("prompts",prompts)}}}catch(e){}
+      if(m){const defs=JSON.parse(m[1]).filter(d=>d.id>60);const add=defs.filter(d=>!prompts.some(x=>x.id===d.id));
+        if(add.length)prompts=[...add,...prompts]}}catch(e){}
+    const present=[...new Set(prompts.map(p=>p.cat))];
+    categories=[...(categories||[]).filter(c=>present.includes(c)),...present.filter(c=>!(categories||[]).includes(c))];
+    store.set("prompts",prompts);store.set("categories",categories);
     init();return}
   try{
     const html=await (await fetch("index.html")).text();
@@ -554,7 +558,7 @@ $("#importFile").addEventListener("change",e=>{
   e.target.value="";
 });
 $("#resetBtn").onclick=()=>{
-  if(!confirm("Sob admin change muche original 97 prompt ferot anba?"))return;
+  if(!confirm("Sob admin change muche original 53 prompt ferot anba?"))return;
   ["prompts","categories","ads","settings"].forEach(k=>store.del(k));
   toast("♻️ Reset hoise — page reload hocche");
   setTimeout(()=>location.reload(),700);
@@ -693,7 +697,7 @@ $("#csvStats").onclick=()=>{
 $("#seedDemo").onclick=()=>{
   if(!confirm("Demo sample data bosabo? Ager stats er upor sample din jog hobe (ajker real data thakbe)."))return;
   const stats=statsAll();let seed=42;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
-  const cats=categories.length?categories:["Boys","Girls","Couple","Eid"];
+  const cats=categories.length?categories:["Boys","Girls"];
   for(let i=29;i>=1;i--){const k=dayStr(i);if(stats[k]&&stats[k].pageviews)continue;
     const base=40+(29-i)*14,v=Math.round(base*(0.7+rnd()*0.8));
     const copiesBy={},catObj={};
