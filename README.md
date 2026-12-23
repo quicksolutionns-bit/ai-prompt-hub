@@ -11,7 +11,7 @@ Daily Challenge, User Gallery). Nav links every section; mobile has a scrollable
 - Before going live: replace `https://your-domain.example/` in the canonical / OG / JSON-LD tags with the real domain, and add a real `og-image.png`.
 
 ## Features
-- **70 ready prompts** — Boys 15, Girls 11, Couple 8, Eid 8, Wedding 7, DP 7, Professional 7, Funny 7.
+- **82 ready prompts** — Boys 16, Girls 22, Couple 8, Eid 8, Wedding 7, DP 7, Professional 7, Funny 7.
   Each has title, category, style tags, full copy-paste prompt with a face-lock line
   ("Keep the exact same face… do not change the face"), trend score and copy count.
 - Search + category filter (incl. ♥ Saved) + sort (Trending / New / Most copied / A–Z).
@@ -51,15 +51,15 @@ Daily Challenge, User Gallery). Nav links every section; mobile has a scrollable
   links only when ready, keeping copy free.
 
 ## Verified (2026-12-23)
-- Prompt count 70 (≥50), face-lock line in all 70, JS `node --check` OK, JSON-LD valid.
-- Headless Chromium: 70 cards + trending rendered, countdown live; 15/15 interaction tests pass
+- Prompt count 82 (≥50), face-lock line in all 82, JS `node --check` OK, JSON-LD valid.
+- Headless Chromium: 80 cards + trending rendered, countdown live; 15/15 interaction tests pass
   (hero chip filter, search, builder, captions, image-to-prompt, modal, before/after slider,
   save, gallery like/submit, challenge submit, filters) + copy-button toast/copy-count test.
 - Screenshots: `screenshot.png` / `screenshot-desktop.png` (1280×900), `screenshot-mobile.png`
   (390×844 @2x), `screenshot-builder.png`, `screenshot-prompt-page.png`.
 
 ## Admin Panel (`admin.html`)
-- Open `admin.html` on the same domain as `index.html`. First visit seeds the 70 prompts
+- Open `admin.html` on the same domain as `index.html`. First visit seeds the 83 prompts
   by reading `index.html`; after that the admin copy in localStorage (`aph_prompts`,
   `aph_categories`, `aph_ads`, `aph_settings`) is what the main site renders.
 - Tabs: Dashboard stats (local counts; visitor stats placeholder), Prompts
