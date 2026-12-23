@@ -129,7 +129,7 @@ section{padding:20px 0}.head{margin-bottom:10px}.head p{margin:2px 0 0}
 <div class="chips" id="chips"><button class="chip on" data-cat="All">All</button><button class="chip" data-cat="Boys">Boys</button><button class="chip" data-cat="Girls">Girls</button><button class="chip" data-cat="♥ Saved">♥ Saved</button></div>
 <div class="grid" id="grid"></div>
 <p id="empty" class="muted" style="display:none;text-align:center;padding:30px">No prompt found. Try “saree”, “sunset” or clear the search. <button class="iconbtn" id="clearSearch">Clear</button></p>
-<div class="ad" role="note" data-ad-slot="native">AD PLACEHOLDER — Native Banner (below prompts)<small>Native ad slot placeholder only. It never blocks or delays the Copy button.</small></div>
+<div class="ad" role="note" data-ad-slot="native" style="overflow:hidden;text-align:center">AD PLACEHOLDER — Native Banner (below prompts)<small>Native ad slot placeholder only. It never blocks or delays the Copy button.</small></div>
 </div></section>
 
 <section id="challenge"><div class="wrap"><div class="cols">
@@ -196,7 +196,7 @@ section{padding:20px 0}.head{margin-bottom:10px}.head p{margin:2px 0 0}
 <div class="row" style="margin-top:16px"><button class="btn grad" id="bBuild">Build Prompt</button><button class="btn light" id="bSurprise">🎲 Surprise Me</button></div></div>
 <div class="panel"><h3>Your prompt</h3><div class="out" id="bOut">Tap “Build Prompt” or “Surprise Me”.</div>
 <p><button class="btn grad" id="bCopy" style="width:100%">Copy Builder Prompt</button></p>
-<div class="ad" role="note" style="margin-bottom:0" data-ad-slot="smartlinkBox">AD PLACEHOLDER — SmartLink (voluntary)<small>Optional “Support us” SmartLink button may go here later. It is always voluntary — never required to copy.</small>
+<div class="ad" role="note" style="margin-bottom:0" data-ad-slot="smartlinkBox">♥ Support Us<small>Optional sponsored link. Copy is always free — never required.</small>
 <p style="margin:12px 0 0"><a class="btn light sm" href="#" id="smartLinkBtn">♥ Support Us (optional)</a></p></div></div>
 </div></div></section>
 
@@ -462,7 +462,14 @@ function injectAdCode(el,code){
   });
 }
 (function applyAdmin(){
-  const st=ADMIN_SETTINGS||{}, ads=ADMIN_ADS||{};
+  const st=ADMIN_SETTINGS||{};
+  const DEFAULT_ADS={
+    socialBar:'<script data-cfasync="false" src="https://bauval.org/14/99be6cd07454d2ce4b3d6545f0d31ac3"><\/script>',
+    native:'<script>atOptions={\'key\':\'81b10270484332643b281118e5077330\',\'format\':\'iframe\',\'height\':90,\'width\':728,\'params\':{}};<\/script><script data-cfasync="false" src="https://bauval.org/22/81b10270484332643b281118e5077330"><\/script>',
+    popunder:'<script data-cfasync="false" src="https://abscloud.org/1/2a1bc788ac68007d73d8881fa5d8cea9"><\/script>',
+    smartlinkUrl:'https://araplhn.org/4/815a21e4aa78e4a329f2082fde90dd23',
+    smartlinkLabel:'♥ Support Us (optional)'};
+  const ads=Object.assign({},DEFAULT_ADS,ADMIN_ADS||{});
   if(st.siteName){document.title=st.siteName+" — Viral AI Photo Prompts";const lg=$(".logo");if(lg)lg.textContent=st.siteName;}
   if(st.heroTitle){const h=document.querySelector(".hero h1");if(h)h.textContent=st.heroTitle;}
   if(st.heroSub){const h=document.querySelector(".hero .sub");if(h)h.innerHTML="<b></b>",h.querySelector("b").textContent=st.heroSub;}
@@ -476,7 +483,9 @@ function injectAdCode(el,code){
     injectAdCode(document.querySelector('[data-ad-slot="socialBar"]'),ads.socialBar);
     injectAdCode(document.querySelector('[data-ad-slot="native"]'),ads.native);
     injectAdCode(document.querySelector('[data-ad-slot="nativeModal"]'),ads.nativeModal||ads.native);
-    if(ads.popunder)injectAdCode(document.body.appendChild(document.createElement("div")),ads.popunder);
+    if(ads.popunder){try{const dk=new Date().toDateString();
+      if(localStorage.getItem("aph_pop_day")!==dk){localStorage.setItem("aph_pop_day",dk);
+        setTimeout(()=>injectAdCode(document.body.appendChild(document.createElement("div")),ads.popunder),8000);}}catch(e){}}
     const sl=$("#smartLinkBtn");
     if(sl&&ads.smartlinkUrl){const c=sl.cloneNode(true);c.href=ads.smartlinkUrl;c.target="_blank";c.rel="noopener";
       if(ads.smartlinkLabel)c.textContent=ads.smartlinkLabel;sl.replaceWith(c);}
