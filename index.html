@@ -92,7 +92,7 @@ section{padding:20px 0}.head{margin-bottom:10px}.head p{margin:2px 0 0}
 .card .row .btn{padding:13px 10px;font-size:16px;border-radius:14px}
 .card .iconbtn{border-radius:14px;padding:0 15px;font-size:18px}
 @media(max-width:640px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}.thumb .pic{font-size:68px}.thumb b{font-size:16px}.card .row .btn{font-size:14px;padding:12px 6px}.hero{padding-top:12px}.links{display:none}.nav{flex-wrap:nowrap}.logo{font-size:18px}}
-</style></head><body>
+</style><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#0d0d1a"><link rel="apple-touch-icon" href="/icon-192.png"></head><body>
 <header class="top"><nav class="nav" aria-label="Main">
 <a class="logo" href="#home">AI <span>Prompt Hub</span></a>
 <div class="links"><a href="#trending">Trending</a><a href="#prompts">Prompts</a><a href="#challenge">Daily Challenge</a><a href="#gallery">Gallery</a><a href="#tools">Tools</a><a href="#builder">Builder</a><a href="#captions">Captions</a><a href="#guide">Bangla Guide</a></div>
@@ -592,4 +592,36 @@ const APH_FIREBASE={enabled:false,projectId:"",apiKey:""};
   if(qEl)qEl.addEventListener("input",()=>{if(!searchCounted&&qEl.value.trim().length>=2){searchCounted=true;aphTrack("search")}});
 })();
 renderAll();
-</script></body></html>
+</script>
+<div id="installPopup" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:9999;align-items:flex-end;justify-content:center">
+ <div style="background:#17172a;color:#fff;width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:26px 22px 30px;text-align:center;font-family:system-ui,sans-serif">
+  <img src="/icon-192.png" style="width:84px;height:84px;border-radius:20px">
+  <h3 style="margin:14px 0 6px;font-size:24px">AI Prompt Hub App Install Koro</h3>
+  <p style="margin:0 0 18px;color:#cfcfe0;font-size:16px">Protidin notun viral prompt, ek tap ei khulbe. Free, size o choto.</p>
+  <button id="installBtn" style="background:#ffc107;color:#000;border:0;width:100%;padding:16px;border-radius:14px;font-size:19px;font-weight:800">📲 App Install Koro</button>
+  <p id="iosGuide" style="display:none;color:#cfcfe0;font-size:15px;margin:14px 0 0">iPhone: niche Share button → <b>Add to Home Screen</b> chap dao</p>
+  <button id="installLater" style="background:none;border:0;color:#9a9ab0;margin-top:14px;font-size:15px">Pore korbo</button>
+ </div>
+</div>
+<script>
+(function(){
+ var deferred=null;
+ var standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
+ if(standalone||localStorage.getItem('aph_installed')==='1')return;
+ if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(function(){});}
+ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;show();});
+ window.addEventListener('appinstalled',function(){localStorage.setItem('aph_installed','1');hide();});
+ function show(){document.getElementById('installPopup').style.display='flex';}
+ function hide(){document.getElementById('installPopup').style.display='none';}
+ setTimeout(function(){
+   if(!deferred && /iphone|ipad|ipod/i.test(navigator.userAgent)){document.getElementById('iosGuide').style.display='block';show();}
+   else if(deferred){show();}
+ },2500);
+ document.getElementById('installLater').onclick=hide;
+ document.getElementById('installBtn').onclick=function(){
+   if(deferred){deferred.prompt();deferred.userChoice.then(function(r){if(r.outcome==='accepted'){localStorage.setItem('aph_installed','1');}hide();deferred=null;});}
+   else{document.getElementById('iosGuide').style.display='block';}
+ };
+})();
+</script>
+</body></html>
