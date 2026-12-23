@@ -11,7 +11,7 @@ Daily Challenge, User Gallery). Nav links every section; mobile has a scrollable
 - Before going live: replace `https://your-domain.example/` in the canonical / OG / JSON-LD tags with the real domain, and add a real `og-image.png`.
 
 ## Features
-- **71 ready prompts** — Boys 25, Girls 46. Demo prompts (old id 1–60) deleted; real picture prompts keep their original ids 61–131.
+- **79 ready prompts** — Boys 25, Girls 54. Demo prompts (old id 1–60) deleted; real picture prompts keep their original ids 61–139.
   Each has title, category, style tags, full copy-paste prompt with a face-lock line
   ("Keep the exact same face… do not change the face"), trend score and copy count.
 - Search + category filter (incl. ♥ Saved) + sort (Trending / New / Most copied / A–Z).
@@ -51,7 +51,7 @@ Daily Challenge, User Gallery). Nav links every section; mobile has a scrollable
   links only when ready, keeping copy free.
 
 ## Verified (2026-12-23)
-- Prompt count 71 (real picture prompts id 61–131), face-lock line in all 71, JS syntax OK, JSON-LD valid.
+- Prompt count 79 (real picture prompts id 61–139), face-lock line in all 79, JS syntax OK, JSON-LD valid.
 - Headless Chromium (earlier build): cards + trending rendered, countdown live; interaction tests pass
   (hero chip filter, search, builder, captions, image-to-prompt, modal, before/after slider,
   save, gallery like/submit, challenge submit, filters) + copy-button toast/copy-count test.
@@ -59,7 +59,7 @@ Daily Challenge, User Gallery). Nav links every section; mobile has a scrollable
   (390×844 @2x), `screenshot-builder.png`, `screenshot-prompt-page.png`.
 
 ## Admin Panel (`admin.html`)
-- Open `admin.html` on the same domain as `index.html`. First visit seeds the 71 prompts
+- Open `admin.html` on the same domain as `index.html`. First visit seeds the 79 prompts
   by reading `index.html`; after that the admin copy in localStorage (`aph_prompts`,
   `aph_categories`, `aph_ads`, `aph_settings`) is what the main site renders.
 - Tabs: Dashboard stats (local counts; visitor stats placeholder), Prompts
