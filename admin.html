@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AI Prompt Hub — Admin Panel</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#0f1220;color:#e5e7eb;line-height:1.5}
+a{color:#c4b5fd}button,input,select,textarea{font:inherit}
+.top{position:sticky;top:0;z-index:50;background:rgba(15,18,32,.95);backdrop-filter:blur(12px);border-bottom:1px solid #262b45}
+.nav{max-width:1240px;margin:auto;padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.logo{font-weight:900;font-size:20px}.logo span{background:linear-gradient(90deg,#a78bfa,#ec4899,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{border:0;border-radius:999px;padding:10px 17px;font-weight:800;cursor:pointer;background:#262b45;color:#fff;display:inline-block}
+.btn.grad{background:linear-gradient(90deg,#7c3aed,#ec4899)}.btn.green{background:#059669}.btn.red{background:#dc2626}
+.btn.light{background:#1b2038;border:1px solid #343b5e}.btn.sm{padding:7px 12px;font-size:13px}.btn:active{transform:scale(.98)}
+.wrap{max-width:1240px;margin:auto;padding:18px 16px 70px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scrollbar-width:none}
+.tab{border:1px solid #343b5e;background:#171b30;color:#cbd5e1;border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer;white-space:nowrap}
+.tab.on{background:linear-gradient(90deg,#7c3aed,#ec4899);color:#fff;border-color:transparent}
+.panel{background:#171b30;border:1px solid #262b45;border-radius:20px;padding:20px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.stat{background:#1b2038;border:1px solid #2b3157;border-radius:18px;padding:18px}.stat b{font-size:30px;display:block}.stat span{color:#9ca3af;font-size:13px;font-weight:700}
+h1{font-size:clamp(26px,4vw,38px);margin:10px 0 4px;letter-spacing:-1px}h2{margin:0 0 6px}h3{margin:0 0 8px}
+.muted{color:#9ca3af}.small{font-size:13px}.warn{background:#3a2a12;border:1px solid #92600f;color:#fcd34d;border-radius:14px;padding:12px 14px}
+.ok{background:#0c2e24;border:1px solid #065f46;color:#6ee7b7;border-radius:14px;padding:12px 14px}
+label{font-weight:750;font-size:14px;display:block;margin:13px 0 5px}
+input[type=text],input[type=url],input[type=number],input[type=password],select,textarea{width:100%;border:1px solid #343b5e;border-radius:12px;padding:11px 13px;background:#10142a;color:#fff}
+textarea{min-height:110px;resize:vertical}.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:820px){.cols{grid-template-columns:1fr}}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.row .grow{flex:1;min-width:180px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #262b45;vertical-align:top}
+th{color:#9ca3af;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.pill{display:inline-block;background:#262b45;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;margin:2px}
+.pill.hot{background:#7c2d12;color:#fdba74}.pill.new{background:#713f12;color:#fde68a}.pill.hide{background:#450a0a;color:#fca5a5}
+.bar{height:10px;background:#262b45;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#7c3aed,#ec4899)}
+.switch{display:flex;gap:9px;align-items:center;font-weight:750;margin:12px 0}.switch input{width:20px;height:20px;accent-color:#ec4899}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#fff;color:#111827;padding:12px 20px;border-radius:999px;font-weight:850;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.lock{max-width:420px;margin:12vh auto;text-align:center}
+@media(max-width:700px){th:nth-child(3),td:nth-child(3){display:none}.panel{padding:15px}}
+</style></head><body>
+
+<div id="lock" class="wrap" style="display:none"><div class="panel lock">
+<div style="font-size:44px">🔐</div><h2>Admin PIN</h2>
+<p class="muted small">PIN dao panel khulte.</p>
+<input type="password" id="pinInput" placeholder="PIN" autocomplete="current-password">
+<p><button class="btn grad" id="pinBtn" style="width:100%">Unlock</button></p>
+<p class="muted small">Note: eta sudhu ei browser er halka lock, real security na. Public protection er jonno pore Firebase login lagbe.</p>
+</div></div>
+
+<div id="app" style="display:none">
+<header class="top"><nav class="nav">
+<div class="logo">AI <span>Prompt Hub</span> Admin</div>
+<span class="pill hot" id="dirtyPill" style="display:none">● Unsaved changes</span>
+<div style="margin-left:auto" class="row">
+<a class="btn light sm" href="index.html" target="_blank" rel="noopener">🌐 View Site</a>
+<button class="btn grad sm" id="saveAllTop">💾 Save All</button>
+</div></nav></header>
+
+<main class="wrap">
+<h1>👑 Sob Control Ekhan Theke</h1>
+<p class="muted">Prompt add/edit, trending, category, ad code, site settings — Save dile main site e (ei browser e) sathe sathe apply hobe. <b>Note:</b> localStorage version — change sudhu ei device/browser e dekhabe. Sob visitor er jonno pore Firebase connect lagbe.</p>
+<div class="warn small" id="seedNote" style="display:none"></div>
+
+<nav class="tabs" id="tabs">
+<button class="tab on" data-tab="dash">📊 Dashboard</button>
+<button class="tab" data-tab="prompts">📋 Prompts</button>
+<button class="tab" data-tab="edit">➕ Add / Edit</button>
+<button class="tab" data-tab="cats">🗂️ Categories</button>
+<button class="tab" data-tab="ads">💰 Ads</button>
+<button class="tab" data-tab="settings">⚙️ Settings</button>
+<button class="tab" data-tab="backup">🛟 Backup</button>
+</nav>
+
+<!-- DASHBOARD -->
+<section data-pane="dash">
+<div class="grid" id="statGrid" style="margin-top:14px"></div>
+<div class="cols">
+<div class="panel"><h3>🏆 Top Copied Prompts</h3><div id="topList"></div></div>
+<div class="panel"><h3>🗂️ Category Count</h3><div id="catBars"></div></div>
+</div>
+<div class="panel"><h3>📈 Visitor Stats</h3>
+<p class="muted small">Ekhon stats placeholder — real visitor/pageview dekhte hole Google Analytics ba Firebase connect lagbe. Uporer copy/save/gallery number gula ei browser er local data theke real count.</p>
+<div class="grid">
+<div class="stat"><b>—</b><span>Daily visitors (Analytics lagbe)</span></div>
+<div class="stat"><b>—</b><span>Pageviews (Analytics lagbe)</span></div>
+<div class="stat"><b>—</b><span>Ad revenue (Adsterra dashboard)</span></div>
+</div></div>
+</section>
+
+<!-- PROMPTS -->
+<section data-pane="prompts" style="display:none">
+<div class="panel">
+<div class="row">
+<input type="text" id="q" class="grow" placeholder="Search title / tag / category…">
+<select id="fCat" style="width:auto"></select>
+<select id="fSort" style="width:auto">
+<option value="trend">🔥 Trend score</option><option value="copies">📋 Copies</option>
+<option value="new">✨ New first</option><option value="az">A–Z</option></select>
+<button class="btn grad" id="addBtn">➕ New Prompt</button>
+</div>
+<p class="muted small" id="pCount"></p>
+<div style="overflow-x:auto"><table>
+<thead><tr><th>Prompt</th><th>Category</th><th>Trend / Copies</th><th>Flags</th><th>Action</th></tr></thead>
+<tbody id="tbody"></tbody></table></div>
+</div></section>
+
+<!-- EDIT -->
+<section data-pane="edit" style="display:none">
+<div class="panel">
+<h2 id="formTitle">➕ New Prompt</h2>
+<input type="hidden" id="eId">
+<div class="cols">
+<div>
+<label>Title *</label><input type="text" id="eTitle" maxlength="90" placeholder="e.g. Eid Moon Night DP">
+<label>Category</label><select id="eCat"></select>
+<label>Tags (comma diye)</label><input type="text" id="eTags" placeholder="eid, moon, dp">
+<div class="cols">
+<div><label>🔥 Trend score (0–100)</label><input type="number" id="eTrend" min="0" max="100" value="90"></div>
+<div><label>Copy count (display)</label><input type="number" id="eCopies" min="0" value="0"></div>
+</div>
+<div class="cols">
+<div><label>Ratio</label><select id="eRatio"><option>4:5</option><option>1:1</option><option>9:16</option><option>16:9</option><option>3:4</option></select></div>
+<div><label>Emoji (card pic)</label><input type="text" id="eEmoji" maxlength="4" placeholder="🌙"></div>
+</div>
+<label>Card image URL (optional — dile emoji er bodle chobi)</label>
+<input type="url" id="eImg" placeholder="https://…">
+</div>
+<div>
+<label>Prompt text *</label>
+<textarea id="ePrompt" style="min-height:220px" placeholder="Transform the uploaded photo into… Keep the exact same face…"></textarea>
+<button class="btn light sm" id="faceLockBtn" type="button">+ Face-lock line add koro</button>
+<label class="switch"><input type="checkbox" id="ePinned"> 🔥 Trending e age rakho (pin)</label>
+<label class="switch"><input type="checkbox" id="eNew"> ✨ NEW badge</label>
+<label class="switch"><input type="checkbox" id="eHidden"> 🙈 Hide (site e dekhabe na)</label>
+</div>
+</div>
+<div class="row" style="margin-top:16px">
+<button class="btn grad" id="savePromptBtn">💾 Prompt Save</button>
+<button class="btn light" id="clearFormBtn">Clear / New</button>
+<button class="btn red" id="deletePromptBtn" style="display:none">🗑️ Delete</button>
+</div>
+</div></section>
+
+<!-- CATEGORIES -->
+<section data-pane="cats" style="display:none">
+<div class="panel"><h2>🗂️ Categories</h2>
+<p class="muted small">Category add/rename/delete korle prompt gulao update hobe. Site er chip gula ei list theke ashe.</p>
+<div class="row"><input type="text" id="newCat" class="grow" placeholder="New category name, e.g. Boishakh">
+<button class="btn grad" id="addCatBtn">➕ Add Category</button></div>
+<div id="catList" style="margin-top:14px"></div>
+</div></section>
+
+<!-- ADS -->
+<section data-pane="ads" style="display:none">
+<div class="panel"><h2>💰 Ad Code Bosao</h2>
+<p class="muted small">Adsterra/Monetag theke code copy kore ekhane paste koro, Save dao — site er ad slot e boshe jabe. <b>Copy button kokhono ad diye atkabe na</b> (account risk).</p>
+<label class="switch"><input type="checkbox" id="adEnabled" checked> Ads ON</label>
+<label>Social Bar code</label><textarea id="adSocial" class="mono" placeholder="<script src=...></script>"></textarea>
+<label>Native Banner code (prompt grid er niche + modal e)</label><textarea id="adNative" class="mono" placeholder="Native banner code"></textarea>
+<label>Popunder code (sabdhane — session e 1 bar cap Adsterra theke set koiro)</label><textarea id="adPop" class="mono" placeholder="Popunder code"></textarea>
+<div class="cols">
+<div><label>SmartLink URL (voluntary button)</label><input type="url" id="adSmartUrl" placeholder="https://…"></div>
+<div><label>SmartLink button lekha</label><input type="text" id="adSmartLabel" placeholder="♥ Support Us (optional)"></div>
+</div>
+<p><button class="btn grad" id="saveAdsBtn">💾 Ads Save</button></p>
+<div class="warn small">⚠️ Nijer ad e nije click koiro na, VPN/bot traffic na — Adsterra account + balance jete pare.</div>
+</div></section>
+
+<!-- SETTINGS -->
+<section data-pane="settings" style="display:none">
+<div class="panel"><h2>⚙️ Site Settings</h2>
+<div class="cols">
+<div>
+<label>Site name</label><input type="text" id="sName" placeholder="AI Prompt Hub">
+<label>Hero title (main page boro lekha)</label><input type="text" id="sHeroTitle" placeholder="🔥 Viral AI Photo Prompt">
+<label>Hero sub-line</label><input type="text" id="sHeroSub" placeholder="Pic choose koro → 1 tap Copy → Gemini te paste">
+<label>Announcement bar (khali rakhle dekhabe na)</label><input type="text" id="sAnnounce" placeholder="🌙 Eid special prompt add hoise!">
+</div>
+<div>
+<label>Telegram channel link</label><input type="url" id="sTelegram" placeholder="https://t.me/…">
+<label>WhatsApp channel link</label><input type="url" id="sWhatsapp" placeholder="https://whatsapp.com/channel/…">
+<label>Admin PIN (khali = lock nai)</label><input type="password" id="sPin" placeholder="New PIN set korte likho" autocomplete="new-password">
+<p class="muted small">PIN sudhu ei browser er halka lock. Bhule gele browser er site data clear korle khulbe.</p>
+</div>
+</div>
+<p><button class="btn grad" id="saveSettingsBtn">💾 Settings Save</button></p>
+</div></section>
+
+<!-- BACKUP -->
+<section data-pane="backup" style="display:none">
+<div class="panel"><h2>🛟 Backup / Restore</h2>
+<p class="muted small">Sob prompt + category + ads + settings ekta JSON file e download rakho. Phone/browser bodlale import kore ferot paba.</p>
+<div class="row">
+<button class="btn grad" id="exportBtn">⬇️ Backup Download</button>
+<label class="btn light" style="margin:0">⬆️ Backup Import<input type="file" id="importFile" accept=".json,application/json" hidden></label>
+</div>
+<hr style="border-color:#262b45;margin:22px 0">
+<h3>♻️ Reset</h3>
+<p class="muted small">Reset dile admin change muche site er original 60 prompt ferot asbe.</p>
+<button class="btn red" id="resetBtn">Reset All Admin Changes</button>
+</div></section>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem("aph_"+k);return v?JSON.parse(v):d}catch(e){return d}},
+set(k,v){try{localStorage.setItem("aph_"+k,JSON.stringify(v));return true}catch(e){return false}},
+del(k){localStorage.removeItem("aph_"+k)}};
+const esc=s=>String(s??"").replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>n>=1000?(n/1000).toFixed(1).replace(/\.0$/,"")+"k":String(n);
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600)}
+
+let prompts=store.get("prompts",null);
+let categories=store.get("categories",null);
+let ads=store.get("ads",{enabled:true});
+let settings=store.get("settings",{});
+let dirty=false;
+function markDirty(){dirty=true;$("#dirtyPill").style.display="inline-block"}
+
+/* Seed prompts from main site if admin never saved */
+async function seed(){
+  if(prompts&&prompts.length){init();return}
+  try{
+    const html=await (await fetch("index.html")).text();
+    const m=html.match(/const (?:DEFAULT_PROMPTS|PROMPTS)=(\[.*?\]);\nconst/s);
+    if(m){prompts=JSON.parse(m[1]);}
+  }catch(e){}
+  if(!prompts||!prompts.length){
+    prompts=[];
+    const n=$("#seedNote");n.style.display="block";
+    n.textContent="⚠️ Main site theke prompt load hoyni (file theke khulle hote pare). Website link diye admin kholo, ba Backup Import koro.";
+  }
+  if(!categories||!categories.length)categories=[...new Set(prompts.map(p=>p.cat))];
+  init();
+}
+function saveAll(silent){
+  const ok1=store.set("prompts",prompts),ok2=store.set("categories",categories),
+        ok3=store.set("ads",ads),ok4=store.set("settings",settings);
+  if(ok1&&ok2&&ok3&&ok4){dirty=false;$("#dirtyPill").style.display="none";
+    if(!silent)toast("✅ Save hoise! Main site refresh dile dekhba");}
+  else toast("❌ Save hoyni — browser storage full hote pare");
+  renderDash();
+}
+
+/* Tabs */
+$("#tabs").addEventListener("click",e=>{
+  const b=e.target.closest("[data-tab]");if(!b)return;
+  $$("#tabs .tab").forEach(t=>t.classList.toggle("on",t===b));
+  $$("[data-pane]").forEach(p=>p.style.display=p.dataset.pane===b.dataset.tab?"block":"none");
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+function goTab(name){$(`[data-tab="${name}"]`).click()}
+
+/* Dashboard */
+function localCopies(){return store.get("copies",{})}
+function copiesOf(p){return (p.copies||0)+(localCopies()[p.id]||0)}
+function renderDash(){
+  const favs=store.get("favs",[]),gallery=store.get("gallery",[]),
+        ch=store.get("challenge_"+new Date().toISOString().slice(0,10),[]);
+  const stats=[
+    [prompts.length,"Total prompt"],[categories.length,"Category"],
+    [prompts.filter(p=>p.pinned).length,"🔥 Trending pin"],
+    [prompts.filter(p=>p.isNew).length,"✨ NEW prompt"],
+    [fmt(prompts.reduce((s,p)=>s+copiesOf(p),0)),"Total copy (display + ei browser)"],
+    [favs.length,"♥ Saved (ei browser)"],
+    [gallery.length,"Gallery post (ei browser)"],
+    [ch.length,"Ajker challenge entry (ei browser)"]];
+  $("#statGrid").innerHTML=stats.map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("");
+  const top=[...prompts].sort((a,b)=>copiesOf(b)-copiesOf(a)).slice(0,8);
+  $("#topList").innerHTML=top.length?top.map((p,i)=>`<p style="margin:8px 0"><b>${i+1}. ${esc(p.title)}</b>
+    <span class="pill">${esc(p.cat)}</span><span class="pill hot">🔥 ${p.trend}</span>
+    <span class="muted small">📋 ${fmt(copiesOf(p))} copy</span></p>`).join(""):'<p class="muted">Prompt nai.</p>';
+  const max=Math.max(1,...categories.map(c=>prompts.filter(p=>p.cat===c).length));
+  $("#catBars").innerHTML=categories.map(c=>{
+    const n=prompts.filter(p=>p.cat===c).length;
+    return `<p style="margin:10px 0 4px"><b>${esc(c)}</b> <span class="muted small">${n} prompt</span></p>
+    <div class="bar"><i style="width:${Math.round(n/max*100)}%"></i></div>`}).join("");
+}
+
+/* Prompt list */
+function fillCatSelects(){
+  const opts=categories.map(c=>`<option>${esc(c)}</option>`).join("");
+  $("#eCat").innerHTML=opts;
+  $("#fCat").innerHTML='<option value="">Sob category</option>'+opts;
+}
+function renderList(){
+  const q=$("#q").value.trim().toLowerCase(),fc=$("#fCat").value,sort=$("#fSort").value;
+  let list=prompts.filter(p=>{
+    if(fc&&p.cat!==fc)return false;
+    if(q&&!(p.title+" "+p.cat+" "+(p.tags||[]).join(" ")).toLowerCase().includes(q))return false;
+    return true});
+  if(sort==="trend")list.sort((a,b)=>((b.pinned?1:0)-(a.pinned?1:0))||b.trend-a.trend);
+  else if(sort==="copies")list.sort((a,b)=>copiesOf(b)-copiesOf(a));
+  else if(sort==="az")list.sort((a,b)=>a.title.localeCompare(b.title));
+  else list.sort((a,b)=>(b.isNew-a.isNew)||(b.id-a.id));
+  $("#pCount").textContent=list.length+" / "+prompts.length+" prompt dekhacche";
+  $("#tbody").innerHTML=list.map(p=>`<tr>
+    <td><b>${p.emoji?esc(p.emoji)+" ":""}${esc(p.title)}</b><br><span class="muted small">${esc((p.tags||[]).map(t=>"#"+t).join(" "))}</span></td>
+    <td><span class="pill">${esc(p.cat)}</span></td>
+    <td>🔥 ${p.trend}<br><span class="muted small">📋 ${fmt(copiesOf(p))}</span></td>
+    <td>${p.pinned?'<span class="pill hot">🔥 PIN</span>':""}${p.isNew?'<span class="pill new">NEW</span>':""}${p.hidden?'<span class="pill hide">HIDDEN</span>':""}</td>
+    <td><div class="row">
+      <button class="btn light sm" data-edit="${p.id}">✏️ Edit</button>
+      <button class="btn light sm" data-pin="${p.id}" title="Trending pin">${p.pinned?"📌 Unpin":"🔥 Pin"}</button>
+      <button class="btn light sm" data-dup="${p.id}">⧉ Copy</button>
+      <button class="btn red sm" data-del="${p.id}">🗑️</button>
+    </div></td></tr>`).join("")||'<tr><td colspan="5" class="muted">Kono prompt nai.</td></tr>';
+}
+$("#tbody").addEventListener("click",e=>{
+  const ed=e.target.closest("[data-edit]"),pin=e.target.closest("[data-pin]"),
+        dup=e.target.closest("[data-dup]"),del=e.target.closest("[data-del]");
+  if(ed)loadForm(+ed.dataset.edit);
+  if(pin){const p=prompts.find(x=>x.id==pin.dataset.pin);p.pinned=!p.pinned;markDirty();saveAll(true);renderList();
+    toast(p.pinned?"🔥 Trending e pin hoise":"Pin khula hoise")}
+  if(dup){const p=prompts.find(x=>x.id==dup.dataset.dup);
+    const c={...p,id:Math.max(0,...prompts.map(x=>x.id))+1,title:p.title+" (Copy)",pinned:false};
+    prompts.unshift(c);markDirty();saveAll(true);renderList();toast("⧉ Duplicate hoise")}
+  if(del){const p=prompts.find(x=>x.id==del.dataset.del);
+    if(confirm('"'+p.title+'" delete korba?')){prompts=prompts.filter(x=>x.id!==p.id);
+      markDirty();saveAll(true);renderList();toast("🗑️ Delete hoise")}}
+});
+["q","fCat","fSort"].forEach(id=>$("#"+id).addEventListener("input",renderList));
+$("#addBtn").onclick=()=>{clearForm();goTab("edit")};
+
+/* Edit form */
+function clearForm(){
+  $("#eId").value="";$("#formTitle").textContent="➕ New Prompt";
+  ["eTitle","eTags","eEmoji","eImg","ePrompt"].forEach(id=>$("#"+id).value="");
+  $("#eTrend").value=90;$("#eCopies").value=0;$("#eRatio").value="4:5";
+  $("#ePinned").checked=false;$("#eNew").checked=true;$("#eHidden").checked=false;
+  $("#deletePromptBtn").style.display="none";
+  if(categories.length)$("#eCat").value=categories[0];
+}
+function loadForm(id){
+  const p=prompts.find(x=>x.id===id);if(!p)return;
+  $("#eId").value=p.id;$("#formTitle").textContent="✏️ Edit: "+p.title;
+  $("#eTitle").value=p.title;$("#eCat").value=p.cat;$("#eTags").value=(p.tags||[]).join(", ");
+  $("#eTrend").value=p.trend??90;$("#eCopies").value=p.copies||0;$("#eRatio").value=p.ratio||"4:5";
+  $("#eEmoji").value=p.emoji||"";$("#eImg").value=p.img||"";$("#ePrompt").value=p.prompt||"";
+  $("#ePinned").checked=!!p.pinned;$("#eNew").checked=!!p.isNew;$("#eHidden").checked=!!p.hidden;
+  $("#deletePromptBtn").style.display="inline-block";
+  goTab("edit");
+}
+$("#clearFormBtn").onclick=clearForm;
+$("#faceLockBtn").onclick=()=>{
+  const t=$("#ePrompt"),line=" Keep the exact same face, identity, hairstyle and facial features unchanged — do not change the face.";
+  if(!t.value.includes("do not change the face"))t.value=(t.value.trim()+line).trim();
+  toast("Face-lock line add hoise")};
+$("#savePromptBtn").onclick=()=>{
+  const title=$("#eTitle").value.trim(),prompt=$("#ePrompt").value.trim();
+  if(!title||!prompt){toast("⚠️ Title ar Prompt text lagbei");return}
+  const data={title,cat:$("#eCat").value||"Boys",
+    tags:$("#eTags").value.split(",").map(s=>s.trim().toLowerCase()).filter(Boolean),
+    trend:Math.max(0,Math.min(100,+$("#eTrend").value||0)),
+    copies:Math.max(0,+$("#eCopies").value||0),ratio:$("#eRatio").value,
+    emoji:$("#eEmoji").value.trim(),img:$("#eImg").value.trim(),prompt,
+    pinned:$("#ePinned").checked,isNew:$("#eNew").checked,hidden:$("#eHidden").checked};
+  const id=$("#eId").value;
+  if(id){Object.assign(prompts.find(x=>x.id==id),data);toast("✅ Prompt update hoise")}
+  else{prompts.unshift({id:Math.max(0,...prompts.map(x=>x.id))+1,...data});toast("✅ Notun prompt add hoise")}
+  markDirty();saveAll(true);renderList();clearForm();goTab("prompts");
+};
+$("#deletePromptBtn").onclick=()=>{
+  const id=+$("#eId").value,p=prompts.find(x=>x.id===id);
+  if(p&&confirm('"'+p.title+'" delete korba?')){
+    prompts=prompts.filter(x=>x.id!==id);markDirty();saveAll(true);renderList();clearForm();goTab("prompts");
+    toast("🗑️ Delete hoise")}
+};
+
+/* Categories */
+function renderCats(){
+  $("#catList").innerHTML=categories.map((c,i)=>{
+    const n=prompts.filter(p=>p.cat===c).length;
+    return `<div class="row" style="padding:10px 0;border-bottom:1px solid #262b45">
+      <b class="grow">${esc(c)}</b><span class="pill">${n} prompt</span>
+      <button class="btn light sm" data-rename="${i}">✏️ Rename</button>
+      <button class="btn red sm" data-delcat="${i}">🗑️ Delete</button></div>`}).join("")
+      ||'<p class="muted">Category nai.</p>';
+}
+$("#addCatBtn").onclick=()=>{
+  const name=$("#newCat").value.trim();if(!name)return;
+  if(categories.some(c=>c.toLowerCase()===name.toLowerCase())){toast("⚠️ Ei category ache");return}
+  categories.push(name);$("#newCat").value="";markDirty();saveAll(true);
+  fillCatSelects();renderCats();renderList();toast("✅ Category add hoise")};
+$("#catList").addEventListener("click",e=>{
+  const rn=e.target.closest("[data-rename]"),dc=e.target.closest("[data-delcat]");
+  if(rn){const i=+rn.dataset.rename,old=categories[i],name=prompt("Notun category name:",old);
+    if(name&&name.trim()&&name.trim()!==old){
+      if(categories.some(c=>c.toLowerCase()===name.trim().toLowerCase())){toast("⚠️ Ei name ache");return}
+      categories[i]=name.trim();prompts.forEach(p=>{if(p.cat===old)p.cat=categories[i]});
+      markDirty();saveAll(true);fillCatSelects();renderCats();renderList();toast("✅ Rename hoise")}}
+  if(dc){const i=+dc.dataset.delcat,old=categories[i],n=prompts.filter(p=>p.cat===old).length;
+    if(!confirm('"'+old+'" delete korba? '+n+' prompt "Uncategorized" e jabe.'))return;
+    categories.splice(i,1);
+    if(n&&!categories.includes("Uncategorized"))categories.push("Uncategorized");
+    prompts.forEach(p=>{if(p.cat===old)p.cat="Uncategorized"});
+    markDirty();saveAll(true);fillCatSelects();renderCats();renderList();toast("🗑️ Category delete hoise")}
+});
+
+/* Ads + Settings */
+function fillAdsSettings(){
+  $("#adEnabled").checked=ads.enabled!==false;
+  $("#adSocial").value=ads.socialBar||"";$("#adNative").value=ads.native||"";
+  $("#adPop").value=ads.popunder||"";$("#adSmartUrl").value=ads.smartlinkUrl||"";
+  $("#adSmartLabel").value=ads.smartlinkLabel||"";
+  $("#sName").value=settings.siteName||"";$("#sHeroTitle").value=settings.heroTitle||"";
+  $("#sHeroSub").value=settings.heroSub||"";$("#sAnnounce").value=settings.announcement||"";
+  $("#sTelegram").value=settings.telegram||"";$("#sWhatsapp").value=settings.whatsapp||"";
+}
+$("#saveAdsBtn").onclick=()=>{
+  ads={enabled:$("#adEnabled").checked,socialBar:$("#adSocial").value.trim(),
+    native:$("#adNative").value.trim(),popunder:$("#adPop").value.trim(),
+    smartlinkUrl:$("#adSmartUrl").value.trim(),smartlinkLabel:$("#adSmartLabel").value.trim()};
+  markDirty();saveAll();toast("💰 Ads save hoise — site refresh dao")};
+$("#saveSettingsBtn").onclick=()=>{
+  settings={...settings,siteName:$("#sName").value.trim(),heroTitle:$("#sHeroTitle").value.trim(),
+    heroSub:$("#sHeroSub").value.trim(),announcement:$("#sAnnounce").value.trim(),
+    telegram:$("#sTelegram").value.trim(),whatsapp:$("#sWhatsapp").value.trim()};
+  const pin=$("#sPin").value.trim();
+  if(pin){settings.pinHash=btoa(pin);$("#sPin").value="";toast("🔐 PIN set hoise")}
+  markDirty();saveAll();toast("⚙️ Settings save hoise — site refresh dao")};
+$("#saveAllTop").onclick=()=>saveAll();
+
+/* Backup */
+$("#exportBtn").onclick=()=>{
+  const data={exportedAt:new Date().toISOString(),prompts,categories,ads,settings:{...settings,pinHash:undefined}};
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+  a.download="ai-prompt-hub-backup.json";a.click();URL.revokeObjectURL(a.href);
+  toast("⬇️ Backup download hoise")};
+$("#importFile").addEventListener("change",e=>{
+  const f=e.target.files[0];if(!f)return;
+  f.text().then(t=>{try{
+    const d=JSON.parse(t);
+    if(!Array.isArray(d.prompts))throw new Error("bad");
+    prompts=d.prompts;categories=d.categories||[...new Set(prompts.map(p=>p.cat))];
+    ads=d.ads||{enabled:true};settings={...settings,...(d.settings||{})};
+    markDirty();saveAll(true);fillCatSelects();fillAdsSettings();renderDash();renderList();renderCats();
+    toast("✅ Backup import hoise: "+prompts.length+" prompt");
+  }catch(err){toast("❌ File ta thik backup na")}});
+  e.target.value="";
+});
+$("#resetBtn").onclick=()=>{
+  if(!confirm("Sob admin change muche original 60 prompt ferot anba?"))return;
+  ["prompts","categories","ads","settings"].forEach(k=>store.del(k));
+  toast("♻️ Reset hoise — page reload hocche");
+  setTimeout(()=>location.reload(),700);
+};
+
+/* PIN lock (light, this browser only) */
+function init(){
+  fillCatSelects();fillAdsSettings();renderDash();renderList();renderCats();clearForm();
+}
+if(settings.pinHash&&sessionStorage.getItem("aph_admin_ok")!=="1"){
+  $("#lock").style.display="block";
+  const tryPin=()=>{
+    if(btoa($("#pinInput").value)===settings.pinHash){
+      sessionStorage.setItem("aph_admin_ok","1");
+      $("#lock").style.display="none";$("#app").style.display="block";seed();
+    }else toast("❌ PIN vul");
+  };
+  $("#pinBtn").onclick=tryPin;
+  $("#pinInput").addEventListener("keydown",e=>{if(e.key==="Enter")tryPin()});
+}else{
+  $("#app").style.display="block";seed();
+}
+</script></body></html>

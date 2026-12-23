@@ -57,3 +57,17 @@ Daily Challenge, User Gallery). Nav links every section; mobile has a scrollable
   save, gallery like/submit, challenge submit, filters) + copy-button toast/copy-count test.
 - Screenshots: `screenshot.png` / `screenshot-desktop.png` (1280×900), `screenshot-mobile.png`
   (390×844 @2x), `screenshot-builder.png`, `screenshot-prompt-page.png`.
+
+## Admin Panel (`admin.html`)
+- Open `admin.html` on the same domain as `index.html`. First visit seeds the 60 prompts
+  by reading `index.html`; after that the admin copy in localStorage (`aph_prompts`,
+  `aph_categories`, `aph_ads`, `aph_settings`) is what the main site renders.
+- Tabs: Dashboard stats (local counts; visitor stats placeholder), Prompts
+  (search/filter/sort, edit, trending pin, duplicate, delete), Add/Edit form
+  (title, category, tags, trend score, copies, ratio, emoji, card image URL, prompt,
+  face-lock helper, pin/NEW/hidden), Categories (add/rename/delete), Ads
+  (Social Bar / Native / Popunder code + SmartLink URL, injected into the site's ad
+  slots — Copy is never gated), Settings (site name, hero text, announcement,
+  Telegram/WhatsApp links, optional light PIN lock), Backup export/import + reset.
+- Honest limit: localStorage is per-browser — admin changes show only on that
+  device/browser. For changes to reach every visitor, connect Firebase later.
