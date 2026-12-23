@@ -71,3 +71,26 @@ Daily Challenge, User Gallery). Nav links every section; mobile has a scrollable
   Telegram/WhatsApp links, optional light PIN lock), Backup export/import + reset.
 - Honest limit: localStorage is per-browser — admin changes show only on that
   device/browser. For changes to reach every visitor, connect Firebase later.
+
+## Advanced Admin + Analytics (2026-12-23)
+- **Themes:** Midnight / Light / Emerald / Royal Gold / Sunset — header picker or
+  Settings, saved per browser (`aph_admin_theme` + settings), applies instantly.
+- **Main-site tracking** (`index.html`): daily visitor (unique id), session, pageview,
+  copy (per prompt + category), share, save, view, search, builder, caption — with
+  device (Mobile/Desktop/Tablet), source (utm_source or referrer: Facebook/TikTok/
+  Google/…) and hour. Stored 90 days in localStorage `aph_stats`; no personal data.
+  Reel links: add `?utm_source=facebook` (or tiktok/instagram) to see source split.
+- **Analytics tab:** today vs yesterday, 7/14/30-day totals, visitor-bar + copy-line
+  chart, top tracked prompts, category/device/source bars, daily table, CSV export,
+  auto-refresh (30s + cross-tab storage event), clearly-labelled demo-data seed/clear.
+  Dashboard shows today's visitor/pageview/copy live.
+- **Firebase-ready:** Settings → Firebase (project ID + web API key + ON) sends each
+  event to Firestore `aph_events` via REST (rules snippet in Settings). Honest limit:
+  config saved in admin is per-browser, so only that browser's events reach Firebase;
+  for every visitor, bake the config into `APH_FIREBASE` in `index.html` and deploy,
+  and add admin read rules/login before reading events back. Until then analytics
+  counts only visits from the browser where admin is opened.
+- Verified headless Chromium: site visit+2 copies tracked (visitor 1, pageview 1,
+  copy 2, source Facebook), analytics + demo chart/top/device/source render,
+  Light/Royal theme switch, no JS errors. Screenshots:
+  `screenshot-admin-analytics.png`, `screenshot-admin-light.png`.

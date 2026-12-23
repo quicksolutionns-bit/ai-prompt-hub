@@ -37,6 +37,45 @@ th{color:#9ca3af;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
 .toast.show{opacity:1;transform:translateX(-50%)}
 .lock{max-width:420px;margin:12vh auto;text-align:center}
 @media(max-width:700px){th:nth-child(3),td:nth-child(3){display:none}.panel{padding:15px}}
+
+/* ===== Themes ===== */
+body{transition:background .25s,color .25s}
+.themeSel{width:auto!important;padding:8px 12px!important;border-radius:999px!important;font-weight:800}
+body[data-theme="light"]{background:#f3f6fc;color:#172033}
+body[data-theme="light"] .top{background:rgba(255,255,255,.95);border-color:#e2e8f0}
+body[data-theme="light"] .panel,body[data-theme="light"] .tab{background:#fff;border-color:#e2e8f0;color:#172033}
+body[data-theme="light"] .stat{background:#f8fafc;border-color:#e2e8f0}
+body[data-theme="light"] .btn.light{background:#eef2ff;border-color:#c7d2fe;color:#312e81}
+body[data-theme="light"] input[type=text],body[data-theme="light"] input[type=url],body[data-theme="light"] input[type=number],body[data-theme="light"] input[type=password],body[data-theme="light"] select,body[data-theme="light"] textarea{background:#fff;color:#172033;border-color:#cbd5e1}
+body[data-theme="light"] .muted,body[data-theme="light"] .stat span,body[data-theme="light"] th{color:#64748b}
+body[data-theme="light"] td,body[data-theme="light"] th{border-color:#e8edf5}
+body[data-theme="light"] .pill{background:#eef2ff;color:#3730a3}
+body[data-theme="light"] .bar{background:#e2e8f0}
+body[data-theme="light"] a{color:#6d28d9}
+body[data-theme="emerald"]{background:#061711}
+body[data-theme="emerald"] .top{background:rgba(6,23,17,.95);border-color:#134e3a}
+body[data-theme="emerald"] .panel,body[data-theme="emerald"] .tab{background:#0b2a1f;border-color:#14532d;color:#d1fae5}
+body[data-theme="emerald"] .stat{background:#0e3527;border-color:#166534}
+body[data-theme="emerald"] .btn.grad,body[data-theme="emerald"] .tab.on{background:linear-gradient(90deg,#059669,#14b8a6)}
+body[data-theme="emerald"] .bar i{background:linear-gradient(90deg,#059669,#2dd4bf)}
+body[data-theme="emerald"] input[type=text],body[data-theme="emerald"] input[type=url],body[data-theme="emerald"] input[type=number],body[data-theme="emerald"] input[type=password],body[data-theme="emerald"] select,body[data-theme="emerald"] textarea{background:#07231a;border-color:#166534}
+body[data-theme="royal"]{background:#171106}
+body[data-theme="royal"] .top{background:rgba(23,17,6,.95);border-color:#57400f}
+body[data-theme="royal"] .panel,body[data-theme="royal"] .tab{background:#251b09;border-color:#57400f;color:#fef3c7}
+body[data-theme="royal"] .stat{background:#2f220c;border-color:#713f12}
+body[data-theme="royal"] .btn.grad,body[data-theme="royal"] .tab.on{background:linear-gradient(90deg,#b45309,#f59e0b);color:#1c1203}
+body[data-theme="royal"] .bar i{background:linear-gradient(90deg,#d97706,#fbbf24)}
+body[data-theme="royal"] input[type=text],body[data-theme="royal"] input[type=url],body[data-theme="royal"] input[type=number],body[data-theme="royal"] input[type=password],body[data-theme="royal"] select,body[data-theme="royal"] textarea{background:#1d1507;border-color:#713f12}
+body[data-theme="sunset"]{background:#1d0f1e}
+body[data-theme="sunset"] .top{background:rgba(29,15,30,.95);border-color:#5b2a52}
+body[data-theme="sunset"] .panel,body[data-theme="sunset"] .tab{background:#2c1530;border-color:#5b2a52;color:#fce7f3}
+body[data-theme="sunset"] .stat{background:#381b3d;border-color:#701a4d}
+body[data-theme="sunset"] .btn.grad,body[data-theme="sunset"] .tab.on{background:linear-gradient(90deg,#f97316,#ec4899)}
+body[data-theme="sunset"] .bar i{background:linear-gradient(90deg,#fb923c,#f472b6)}
+body[data-theme="sunset"] input[type=text],body[data-theme="sunset"] input[type=url],body[data-theme="sunset"] input[type=number],body[data-theme="sunset"] input[type=password],body[data-theme="sunset"] select,body[data-theme="sunset"] textarea{background:#240f28;border-color:#701a4d}
+.rangeBtn.on{background:linear-gradient(90deg,#7c3aed,#ec4899);color:#fff;border-color:transparent}
+canvas.chart{width:100%;height:260px;display:block}
+.delta{font-size:12px;font-weight:850}.up{color:#34d399}.down{color:#f87171}
 </style></head><body>
 
 <div id="lock" class="wrap" style="display:none"><div class="panel lock">
@@ -52,17 +91,22 @@ th{color:#9ca3af;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
 <div class="logo">AI <span>Prompt Hub</span> Admin</div>
 <span class="pill hot" id="dirtyPill" style="display:none">● Unsaved changes</span>
 <div style="margin-left:auto" class="row">
+<select id="themeSel" class="themeSel" title="Admin theme" aria-label="Admin theme">
+<option value="midnight">🌙 Midnight</option><option value="light">☀️ Light</option>
+<option value="emerald">💚 Emerald</option><option value="royal">👑 Royal Gold</option>
+<option value="sunset">🌇 Sunset</option></select>
 <a class="btn light sm" href="index.html" target="_blank" rel="noopener">🌐 View Site</a>
 <button class="btn grad sm" id="saveAllTop">💾 Save All</button>
 </div></nav></header>
 
 <main class="wrap">
 <h1>👑 Sob Control Ekhan Theke</h1>
-<p class="muted">Prompt add/edit, trending, category, ad code, site settings — Save dile main site e (ei browser e) sathe sathe apply hobe. <b>Note:</b> localStorage version — change sudhu ei device/browser e dekhabe. Sob visitor er jonno pore Firebase connect lagbe.</p>
+<p class="muted">Prompt, trending, category, ad, settings + <b>daily visitor/copy analytics</b> — sob ekhan theke. <b>Note:</b> ekhn tracking local (ei browser er visit count hobe). Sob visitor er real count er jonno Settings → Firebase connect korte hobe.</p>
 <div class="warn small" id="seedNote" style="display:none"></div>
 
 <nav class="tabs" id="tabs">
 <button class="tab on" data-tab="dash">📊 Dashboard</button>
+<button class="tab" data-tab="analytics">📈 Analytics</button>
 <button class="tab" data-tab="prompts">📋 Prompts</button>
 <button class="tab" data-tab="edit">➕ Add / Edit</button>
 <button class="tab" data-tab="cats">🗂️ Categories</button>
@@ -78,12 +122,44 @@ th{color:#9ca3af;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
 <div class="panel"><h3>🏆 Top Copied Prompts</h3><div id="topList"></div></div>
 <div class="panel"><h3>🗂️ Category Count</h3><div id="catBars"></div></div>
 </div>
-<div class="panel"><h3>📈 Visitor Stats</h3>
-<p class="muted small">Ekhon stats placeholder — real visitor/pageview dekhte hole Google Analytics ba Firebase connect lagbe. Uporer copy/save/gallery number gula ei browser er local data theke real count.</p>
-<div class="grid">
-<div class="stat"><b>—</b><span>Daily visitors (Analytics lagbe)</span></div>
-<div class="stat"><b>—</b><span>Pageviews (Analytics lagbe)</span></div>
-<div class="stat"><b>—</b><span>Ad revenue (Adsterra dashboard)</span></div>
+<div class="panel"><h3>📈 Ajker Visitor (live local tracking)</h3>
+<p class="muted small" id="dashVisitorNote"></p>
+<div class="grid" id="dashVisitorGrid"></div>
+<p><button class="btn grad sm" onclick="goTab('analytics')">📈 Full Analytics Dekho</button></p>
+</div>
+</section>
+
+
+<!-- ANALYTICS -->
+<section data-pane="analytics" style="display:none">
+<div class="panel">
+<div class="row"><h2 class="grow" style="margin:0">📈 Daily Visitor &amp; Copy Analytics</h2>
+<button class="btn light sm rangeBtn" data-range="7">7 din</button>
+<button class="btn light sm rangeBtn on" data-range="14">14 din</button>
+<button class="btn light sm rangeBtn" data-range="30">30 din</button>
+<button class="btn light sm" id="refreshStats">↻ Refresh</button></div>
+<p class="muted small" id="statsNote"></p>
+<div class="warn small" id="demoNote" style="display:none">🧪 Demo data dekhaccho — chart bujhar jonno banano sample. Real visitor ashle tader data alada din e jog hobe. <button class="btn red sm" id="clearDemo">Demo muche felo</button></div>
+<div class="grid" id="anaGrid" style="margin-top:14px"></div>
+</div>
+<div class="panel"><h3>📊 Daily Chart — Visitor (bar) vs Copy (line)</h3>
+<canvas class="chart" id="anaChart" width="1100" height="260"></canvas>
+<p class="muted small" id="chartNote"></p></div>
+<div class="cols">
+<div class="panel"><h3>🏆 Top Prompt (tracked copy)</h3><div id="anaTop"></div></div>
+<div class="panel"><h3>🗂️ Category Copy</h3><div id="anaCats"></div></div>
+</div>
+<div class="cols">
+<div class="panel"><h3>📱 Device</h3><div id="anaDevices"></div></div>
+<div class="panel"><h3>🌐 Traffic Source</h3><div id="anaSources"></div></div>
+</div>
+<div class="panel"><h3>🗓️ Daily Table</h3>
+<div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Visitor</th><th>Session</th><th>Pageview</th><th>Copy</th><th>Share</th><th>Save</th><th>Search</th></tr></thead>
+<tbody id="anaTable"></tbody></table></div>
+<div class="row" style="margin-top:14px">
+<button class="btn grad sm" id="csvStats">⬇️ CSV Download</button>
+<button class="btn light sm" id="seedDemo">🧪 Demo Data Bosao (chart test)</button>
+<button class="btn red sm" id="clearStats">🗑️ Stats Clear</button>
 </div></div>
 </section>
 
@@ -183,6 +259,26 @@ th{color:#9ca3af;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
 <p class="muted small">PIN sudhu ei browser er halka lock. Bhule gele browser er site data clear korle khulbe.</p>
 </div>
 </div>
+<hr style="border-color:#262b45;margin:22px 0">
+<h3>🎨 Admin Theme</h3>
+<label>Theme choose koro (sathe sathe change hobe)</label>
+<select id="sTheme"><option value="midnight">🌙 Midnight</option><option value="light">☀️ Light</option>
+<option value="emerald">💚 Emerald</option><option value="royal">👑 Royal Gold</option>
+<option value="sunset">🌇 Sunset</option></select>
+<hr style="border-color:#262b45;margin:22px 0">
+<h3>🔥 Firebase — Sob Visitor Tracking</h3>
+<p class="muted small">Firebase connect korle prottek visitor er event (pageview/copy/share, personal data chara) Firestore <b>aph_events</b> collection e jabe. Firestore Rules e ei create permission lagbe:</p>
+<pre class="mono small" style="white-space:pre-wrap;background:rgba(0,0,0,.25);padding:12px;border-radius:12px">match /aph_events/{id} {
+  allow create: if request.resource.data.keys()
+    .hasOnly(['type','day','ts','device','source','vid','cat','promptId']);
+  allow read: if false; // admin read pore login diye
+}</pre>
+<label class="switch"><input type="checkbox" id="fbEnabled"> Firebase tracking ON (ei browser e test)</label>
+<div class="cols">
+<div><label>Firebase Project ID</label><input type="text" id="fbProject" placeholder="e.g. ns-it-student-platform"></div>
+<div><label>Firebase Web API Key</label><input type="text" id="fbApiKey" placeholder="AIza…"></div>
+</div>
+<p class="muted small">⚠️ Ekhn config sudhu ei browser e save hoy, tai sudhu ei browser er event Firebase e jabe. Sob visitor er jonno config ta site code e bosiye deploy korte hobe — Muse ke bolo, bosiye dibe.</p>
 <p><button class="btn grad" id="saveSettingsBtn">💾 Settings Save</button></p>
 </div></section>
 
@@ -250,6 +346,8 @@ $("#tabs").addEventListener("click",e=>{
   const b=e.target.closest("[data-tab]");if(!b)return;
   $$("#tabs .tab").forEach(t=>t.classList.toggle("on",t===b));
   $$("[data-pane]").forEach(p=>p.style.display=p.dataset.pane===b.dataset.tab?"block":"none");
+  history.replaceState(null,"","#"+b.dataset.tab);
+  if(b.dataset.tab==="analytics")setTimeout(renderAnalytics,60);
   window.scrollTo({top:0,behavior:"smooth"});
 });
 function goTab(name){$(`[data-tab="${name}"]`).click()}
@@ -257,7 +355,7 @@ function goTab(name){$(`[data-tab="${name}"]`).click()}
 /* Dashboard */
 function localCopies(){return store.get("copies",{})}
 function copiesOf(p){return (p.copies||0)+(localCopies()[p.id]||0)}
-function renderDash(){
+function renderDash(){ if(typeof renderAnalytics==="function")try{renderAnalytics()}catch(e){}
   const favs=store.get("favs",[]),gallery=store.get("gallery",[]),
         ch=store.get("challenge_"+new Date().toISOString().slice(0,10),[]);
   const stats=[
@@ -409,6 +507,10 @@ function fillAdsSettings(){
   $("#sName").value=settings.siteName||"";$("#sHeroTitle").value=settings.heroTitle||"";
   $("#sHeroSub").value=settings.heroSub||"";$("#sAnnounce").value=settings.announcement||"";
   $("#sTelegram").value=settings.telegram||"";$("#sWhatsapp").value=settings.whatsapp||"";
+  $("#fbEnabled").checked=!!settings.firebaseEnabled;
+  $("#fbProject").value=settings.firebaseProject||"";
+  $("#fbApiKey").value=settings.firebaseApiKey||"";
+  applyTheme(settings.adminTheme||store.get("admin_theme","midnight"));
 }
 $("#saveAdsBtn").onclick=()=>{
   ads={enabled:$("#adEnabled").checked,socialBar:$("#adSocial").value.trim(),
@@ -418,15 +520,19 @@ $("#saveAdsBtn").onclick=()=>{
 $("#saveSettingsBtn").onclick=()=>{
   settings={...settings,siteName:$("#sName").value.trim(),heroTitle:$("#sHeroTitle").value.trim(),
     heroSub:$("#sHeroSub").value.trim(),announcement:$("#sAnnounce").value.trim(),
-    telegram:$("#sTelegram").value.trim(),whatsapp:$("#sWhatsapp").value.trim()};
+    telegram:$("#sTelegram").value.trim(),whatsapp:$("#sWhatsapp").value.trim(),
+    adminTheme:$("#sTheme").value,firebaseEnabled:$("#fbEnabled").checked,
+    firebaseProject:$("#fbProject").value.trim(),firebaseApiKey:$("#fbApiKey").value.trim()};
+  applyTheme(settings.adminTheme);
   const pin=$("#sPin").value.trim();
   if(pin){settings.pinHash=btoa(pin);$("#sPin").value="";toast("🔐 PIN set hoise")}
   markDirty();saveAll();toast("⚙️ Settings save hoise — site refresh dao")};
 $("#saveAllTop").onclick=()=>saveAll();
+$("#sTheme").addEventListener("change",e=>applyTheme(e.target.value));
 
 /* Backup */
 $("#exportBtn").onclick=()=>{
-  const data={exportedAt:new Date().toISOString(),prompts,categories,ads,settings:{...settings,pinHash:undefined}};
+  const data={exportedAt:new Date().toISOString(),prompts,categories,ads,stats:statsAll(),settings:{...settings,pinHash:undefined}};
   const a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
   a.download="ai-prompt-hub-backup.json";a.click();URL.revokeObjectURL(a.href);
@@ -437,7 +543,7 @@ $("#importFile").addEventListener("change",e=>{
     const d=JSON.parse(t);
     if(!Array.isArray(d.prompts))throw new Error("bad");
     prompts=d.prompts;categories=d.categories||[...new Set(prompts.map(p=>p.cat))];
-    ads=d.ads||{enabled:true};settings={...settings,...(d.settings||{})};
+    ads=d.ads||{enabled:true};settings={...settings,...(d.settings||{})};if(d.stats)store.set("stats",d.stats);
     markDirty();saveAll(true);fillCatSelects();fillAdsSettings();renderDash();renderList();renderCats();
     toast("✅ Backup import hoise: "+prompts.length+" prompt");
   }catch(err){toast("❌ File ta thik backup na")}});
@@ -450,9 +556,177 @@ $("#resetBtn").onclick=()=>{
   setTimeout(()=>location.reload(),700);
 };
 
+
+/* ===== Theme ===== */
+function applyTheme(t){
+  t=t||store.get("admin_theme","midnight");
+  document.body.dataset.theme=t;
+  const sel=$("#themeSel"); if(sel)sel.value=t;
+  const st=$("#sTheme"); if(st)st.value=t;
+  store.set("admin_theme",t);
+}
+$("#themeSel").addEventListener("change",e=>{applyTheme(e.target.value);toast("🎨 Theme: "+e.target.value)});
+applyTheme();
+
+/* ===== Analytics ===== */
+let anaRange=14;
+const dayStr=(off=0)=>{const d=new Date();d.setDate(d.getDate()-off);
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function statsAll(){return store.get("stats",{})}
+function dayData(stats,k){const d=stats[k]||{};
+  return{visitors:d.visitors||[],sessions:d.sessions||0,pageviews:d.pageviews||0,copies:d.copies||0,
+  shares:d.shares||0,saves:d.saves||0,views:d.views||0,searches:d.searches||0,builder:d.builder||0,
+  captions:d.captions||0,devices:d.devices||{},sources:d.sources||{},cats:d.cats||{},
+  copiesBy:d.copiesBy||{},hours:d.hours||Array(24).fill(0)}}
+function deltaHtml(cur,prev){
+  if(!prev)return '<span class="delta muted">— kalke data nai</span>';
+  const p=Math.round((cur-prev)/prev*100);
+  return `<span class="delta ${p>=0?"up":"down"}">${p>=0?"▲":"▼"} ${Math.abs(p)}% kalke theke</span>`;
+}
+function bars(obj,empty){
+  const e=Object.entries(obj).sort((a,b)=>b[1]-a[1]);
+  if(!e.length)return `<p class="muted small">${empty}</p>`;
+  const max=Math.max(1,...e.map(x=>x[1]));
+  return e.map(([k,v])=>`<p style="margin:10px 0 4px"><b>${esc(k)}</b> <span class="muted small">${fmt(v)}</span></p>
+    <div class="bar"><i style="width:${Math.round(v/max*100)}%"></i></div>`).join("");
+}
+function drawChart(rows){
+  const c=$("#anaChart");if(!c)return;
+  const dpr=window.devicePixelRatio||1,W=c.clientWidth||1000,H=260;
+  c.width=W*dpr;c.height=H*dpr;
+  const x=c.getContext("2d");x.scale(dpr,dpr);x.clearRect(0,0,W,H);
+  const pad={l:44,r:14,t:16,b:34},cw=W-pad.l-pad.r,ch=H-pad.t-pad.b;
+  const maxV=Math.max(1,...rows.map(r=>r.visitors)),maxC=Math.max(1,...rows.map(r=>r.copies));
+  const light=document.body.dataset.theme==="light";
+  x.strokeStyle=light?"#e2e8f0":"#2b3157";x.fillStyle=light?"#64748b":"#9ca3af";
+  x.font="11px system-ui";x.lineWidth=1;
+  for(let i=0;i<=4;i++){const y=pad.t+ch-(ch*i/4);
+    x.beginPath();x.moveTo(pad.l,y);x.lineTo(W-pad.r,y);x.stroke();
+    x.fillText(String(Math.round(maxV*i/4)),6,y+4)}
+  const bw=cw/rows.length;
+  rows.forEach((r,i)=>{
+    const bh=ch*r.visitors/maxV,bx=pad.l+i*bw+bw*.18;
+    const g=x.createLinearGradient(0,pad.t+ch-bh,0,pad.t+ch);
+    g.addColorStop(0,"#a78bfa");g.addColorStop(1,"#ec4899");
+    x.fillStyle=g;x.beginPath();
+    x.roundRect(bx,pad.t+ch-bh,bw*.64,Math.max(bh,2),4);x.fill();
+    if(rows.length<=14||i%3===0){x.fillStyle=light?"#64748b":"#9ca3af";
+      x.fillText(r.date.slice(5),bx-2,H-14)}
+  });
+  x.strokeStyle="#f59e0b";x.lineWidth=2.5;x.beginPath();
+  rows.forEach((r,i)=>{const px=pad.l+i*bw+bw/2,py=pad.t+ch-(ch*r.copies/maxC);
+    i?x.lineTo(px,py):x.moveTo(px,py)});
+  x.stroke();
+  rows.forEach((r,i)=>{const px=pad.l+i*bw+bw/2,py=pad.t+ch-(ch*r.copies/maxC);
+    x.fillStyle="#f59e0b";x.beginPath();x.arc(px,py,3.5,0,7);x.fill()});
+  x.fillStyle="#a78bfa";x.fillRect(pad.l,2,12,10);
+  x.fillStyle=light?"#334155":"#e5e7eb";x.fillText("Visitor",pad.l+17,11);
+  x.fillStyle="#f59e0b";x.fillRect(pad.l+80,2,12,4);
+  x.fillStyle=light?"#334155":"#e5e7eb";x.fillText("Copy",pad.l+97,11);
+}
+function renderAnalytics(){
+  const stats=statsAll();
+  const rows=[];
+  for(let i=anaRange-1;i>=0;i--){const k=dayStr(i),d=dayData(stats,k);
+    rows.push({date:k,visitors:d.visitors.length,sessions:d.sessions,pageviews:d.pageviews,
+      copies:d.copies,shares:d.shares,saves:d.saves,searches:d.searches,raw:d})}
+  const today=rows[rows.length-1],yest=rows[rows.length-2]||{visitors:0,pageviews:0,copies:0,sessions:0};
+  const sum=f=>rows.reduce((s,r)=>s+f(r),0);
+  const cards=[
+    [today.visitors,"👥 Ajker visitor",deltaHtml(today.visitors,yest.visitors)],
+    [today.pageviews,"👀 Ajker pageview",deltaHtml(today.pageviews,yest.pageviews)],
+    [today.copies,"📋 Ajker copy",deltaHtml(today.copies,yest.copies)],
+    [today.sessions,"🔁 Ajker session",deltaHtml(today.sessions,yest.sessions)],
+    [sum(r=>r.visitors),`👥 ${anaRange} diner visitor`,""],
+    [sum(r=>r.pageviews),`👀 ${anaRange} diner pageview`,""],
+    [sum(r=>r.copies),`📋 ${anaRange} diner copy`,""],
+    [sum(r=>r.shares)+sum(r=>r.saves),"♥ Share + Save ("+anaRange+" din)",""]];
+  $("#anaGrid").innerHTML=cards.map(([v,l,d])=>`<div class="stat"><b>${fmt(v)}</b><span>${l}</span><br>${d}</div>`).join("");
+  const hasData=rows.some(r=>r.pageviews>0);
+  $("#statsNote").innerHTML=hasData
+    ?"Tracking cholche ✅ Main site e keu dhukle/copy korle ekhane count hobe (ei browser er data). Sob visitor er jonno Settings → Firebase."
+    :"Ekhono tracking data nai. Main site ta ekbar khule copy kore eshe Refresh dao — count dekhabe. Chart test korte Demo Data bosao.";
+  $("#demoNote").style.display=store.get("stats_demo",false)?"block":"none";
+  drawChart(rows);
+  const peak=rows.reduce((a,r)=>r.visitors>a.visitors?r:a,rows[0]);
+  $("#chartNote").textContent=`Sobcheye beshi visitor: ${peak.date} (${peak.visitors} jon) • Copy/visitor ratio ajke: ${today.visitors?(today.copies/today.visitors).toFixed(2):"0"}`;
+  // top tracked prompts
+  const byId={};rows.forEach(r=>Object.entries(r.raw.copiesBy).forEach(([id,n])=>byId[id]=(byId[id]||0)+n));
+  const top=Object.entries(byId).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  $("#anaTop").innerHTML=top.length?top.map(([id,n],i)=>{
+    const p=prompts.find(x=>x.id==id);
+    return `<p style="margin:8px 0"><b>${i+1}. ${esc(p?p.title:"Prompt #"+id)}</b>
+    ${p?`<span class="pill">${esc(p.cat)}</span>`:""}<span class="muted small">📋 ${fmt(n)} copy</span></p>`}).join("")
+    :'<p class="muted small">Tracked copy nai ekhono.</p>';
+  const cats={},devs={},srcs={};
+  rows.forEach(r=>{Object.entries(r.raw.cats).forEach(([k,v])=>cats[k]=(cats[k]||0)+v);
+    Object.entries(r.raw.devices).forEach(([k,v])=>devs[k]=(devs[k]||0)+v);
+    Object.entries(r.raw.sources).forEach(([k,v])=>srcs[k]=(srcs[k]||0)+v)});
+  $("#anaCats").innerHTML=bars(cats,"Category copy data nai.");
+  $("#anaDevices").innerHTML=bars(devs,"Device data nai.");
+  $("#anaSources").innerHTML=bars(srcs,"Source data nai. Reel link e ?utm_source=facebook dile source alada dekhabe.");
+  $("#anaTable").innerHTML=[...rows].reverse().map(r=>`<tr><td><b>${r.date}</b></td>
+    <td>${r.visitors}</td><td>${r.sessions}</td><td>${r.pageviews}</td><td>${r.copies}</td>
+    <td>${r.shares}</td><td>${r.saves}</td><td>${r.searches}</td></tr>`).join("");
+  // dashboard mini
+  const dg=$("#dashVisitorGrid");
+  if(dg){dg.innerHTML=[[today.visitors,"👥 Ajker visitor"],[today.pageviews,"👀 Pageview"],
+    [today.copies,"📋 Copy"],[sum(r=>r.visitors),"👥 "+anaRange+" diner visitor"]]
+    .map(([v,l])=>`<div class="stat"><b>${fmt(v)}</b><span>${l}</span></div>`).join("");
+    $("#dashVisitorNote").textContent=hasData?"Live local tracking theke real count (ei browser).":"Tracking shuru hoise — main site khulle count asbe.";}
+}
+$$(".rangeBtn").forEach(b=>b.onclick=()=>{anaRange=+b.dataset.range;
+  $$(".rangeBtn").forEach(x=>x.classList.toggle("on",x===b));renderAnalytics()});
+$("#refreshStats").onclick=()=>{renderAnalytics();toast("↻ Stats refresh hoise")};
+$("#csvStats").onclick=()=>{
+  const stats=statsAll();let csv="date,visitors,sessions,pageviews,copies,shares,saves,searches\n";
+  for(let i=89;i>=0;i--){const k=dayStr(i),d=dayData(stats,k);
+    if(d.pageviews||d.copies)csv+=`${k},${d.visitors.length},${d.sessions},${d.pageviews},${d.copies},${d.shares},${d.saves},${d.searches}\n`}
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+  a.download="ai-prompt-hub-stats.csv";a.click();URL.revokeObjectURL(a.href);
+  toast("⬇️ CSV download hoise")};
+$("#seedDemo").onclick=()=>{
+  if(!confirm("Demo sample data bosabo? Ager stats er upor sample din jog hobe (ajker real data thakbe)."))return;
+  const stats=statsAll();let seed=42;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
+  const cats=categories.length?categories:["Boys","Girls","Couple","Eid"];
+  for(let i=29;i>=1;i--){const k=dayStr(i);if(stats[k]&&stats[k].pageviews)continue;
+    const base=40+(29-i)*14,v=Math.round(base*(0.7+rnd()*0.8));
+    const copiesBy={},catObj={};
+    for(let j=0;j<6;j++){const p=prompts[Math.floor(rnd()*Math.max(1,prompts.length))];
+      if(p){const n=Math.round(rnd()*v*0.25);copiesBy[p.id]=(copiesBy[p.id]||0)+n;
+        catObj[p.cat]=(catObj[p.cat]||0)+n}}
+    stats[k]={visitors:Array.from({length:v},(_,j)=>"demo"+i+"_"+j),sessions:Math.round(v*1.25),
+      pageviews:Math.round(v*(2.4+rnd()*1.6)),copies:Object.values(copiesBy).reduce((a,b)=>a+b,0),
+      shares:Math.round(v*.12),saves:Math.round(v*.2),views:Math.round(v*1.4),searches:Math.round(v*.3),
+      builder:Math.round(v*.15),captions:Math.round(v*.1),
+      devices:{Mobile:Math.round(v*.82),Desktop:Math.round(v*.15),Tablet:Math.round(v*.03)},
+      sources:{Facebook:Math.round(v*.45),TikTok:Math.round(v*.25),Google:Math.round(v*.15),Direct:Math.round(v*.15)},
+      cats:catObj,copiesBy,hours:Array.from({length:24},(_,hh)=>Math.round(v*(hh>18&&hh<23?.12:hh>7?.04:.01)))};
+  }
+  store.set("stats",stats);store.set("stats_demo",true);
+  renderAnalytics();toast("🧪 Demo data bosano hoise")};
+function clearStats(demoOnly){
+  const stats=statsAll();
+  Object.keys(stats).forEach(k=>{const d=stats[k];
+    if(demoOnly){if((d.visitors||[]).some(v=>String(v).startsWith("demo")))delete stats[k]}
+    else delete stats[k]});
+  store.set("stats",stats);store.set("stats_demo",false);
+  renderAnalytics();toast(demoOnly?"🧪 Demo muche gese":"🗑️ Stats clear hoise");
+}
+$("#clearDemo").onclick=()=>clearStats(true);
+$("#clearStats").onclick=()=>{if(confirm("Sob stats muche felba?"))clearStats(false)};
+window.addEventListener("storage",e=>{if(e.key==="aph_stats")renderAnalytics()});
+setInterval(()=>{const p=document.querySelector('[data-pane="analytics"]');
+  if(p&&p.style.display!=="none")renderAnalytics()},30000);
+window.addEventListener("resize",()=>{const p=document.querySelector('[data-pane="analytics"]');
+  if(p&&p.style.display!=="none")renderAnalytics()});
+
 /* PIN lock (light, this browser only) */
 function init(){
   fillCatSelects();fillAdsSettings();renderDash();renderList();renderCats();clearForm();
+  const hash=(location.hash||"").replace("#","");
+  if(hash&&document.querySelector(`[data-tab="${hash}"]`))goTab(hash);
 }
 if(settings.pinHash&&sessionStorage.getItem("aph_admin_ok")!=="1"){
   $("#lock").style.display="block";

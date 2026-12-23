@@ -488,5 +488,106 @@ function injectAdCode(el,code){
       $$("#chips .chip").forEach(c=>c.classList.toggle("on",c.dataset.cat===curCat));renderAll();
       document.querySelector("#prompts").scrollIntoView({behavior:"smooth"})});}
 })();
+
+/* ===== Analytics tracking (local + Firebase-ready) =====
+   Local: aph_stats = { "YYYY-MM-DD": {visitors:[],sessions,pageviews,copies,shares,saves,
+     views,searches,builder,captions,devices:{},sources:{},cats:{},copiesBy:{},hours:[24]} }
+   Firebase: fill APH_FIREBASE (or admin Settings on this browser) + Firestore rules allow
+   create on aph_events; events then also POST to Firestore REST. No personal data sent. */
+const APH_FIREBASE={enabled:false,projectId:"",apiKey:""};
+(function(){
+  const dayKey=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+  const rid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+  let vid=store.get("vid",null); if(!vid){vid=rid();store.set("vid",vid)}
+  let sid=null,newSession=false;
+  try{sid=sessionStorage.getItem("aph_sid");if(!sid){sid=rid();sessionStorage.setItem("aph_sid",sid);newSession=true}}catch(e){sid=vid}
+  const ua=navigator.userAgent||"";
+  const device=/iPad|Tablet/i.test(ua)?"Tablet":/Mobi|Android|iPhone/i.test(ua)?"Mobile":"Desktop";
+  function source(){
+    try{
+      const u=new URLSearchParams(location.search).get("utm_source");
+      if(u){const m={facebook:"Facebook",fb:"Facebook",instagram:"Instagram",tiktok:"TikTok",
+        youtube:"YouTube",google:"Google",telegram:"Telegram",whatsapp:"WhatsApp"};
+        return m[u.toLowerCase()]||u.slice(0,30)}
+      const r=document.referrer?new URL(document.referrer).hostname:"";
+      if(!r||r===location.hostname)return "Direct";
+      if(/facebook|fb\./i.test(r))return "Facebook";
+      if(/instagram/i.test(r))return "Instagram";
+      if(/tiktok/i.test(r))return "TikTok";
+      if(/youtube|youtu\.be/i.test(r))return "YouTube";
+      if(/google/i.test(r))return "Google";
+      if(/t\.me|telegram/i.test(r))return "Telegram";
+      if(/whatsapp/i.test(r))return "WhatsApp";
+      return r.replace(/^www\./,"").slice(0,30);
+    }catch(e){return "Direct"}
+  }
+  const src=source();
+  function blank(){return{visitors:[],sessions:0,pageviews:0,copies:0,shares:0,saves:0,views:0,searches:0,builder:0,captions:0,devices:{},sources:{},cats:{},copiesBy:{},hours:Array(24).fill(0)}}
+  function firebaseCfg(){
+    const s=ADMIN_SETTINGS||{};
+    if(s.firebaseEnabled&&s.firebaseProject&&s.firebaseApiKey)
+      return{enabled:true,projectId:s.firebaseProject,apiKey:s.firebaseApiKey};
+    return APH_FIREBASE;
+  }
+  function sendFirebase(type,data){
+    const c=firebaseCfg(); if(!c.enabled||!c.projectId||!c.apiKey)return;
+    const fields={type:{stringValue:type},day:{stringValue:dayKey()},
+      ts:{integerValue:String(Date.now())},device:{stringValue:device},
+      source:{stringValue:src},vid:{stringValue:vid}};
+    if(data&&data.cat)fields.cat={stringValue:String(data.cat).slice(0,40)};
+    if(data&&data.id!=null)fields.promptId={integerValue:String(+data.id||0)};
+    try{fetch("https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(c.projectId)+
+      "/databases/(default)/documents/aph_events?key="+encodeURIComponent(c.apiKey),
+      {method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,
+       body:JSON.stringify({fields})}).catch(()=>{})}catch(e){}
+  }
+  window.aphTrack=function(type,data){
+    try{
+      const stats=store.get("stats",{}),k=dayKey();
+      const d=stats[k]||(stats[k]=blank());
+      d.hours[new Date().getHours()]++;
+      if(type==="pageview"){
+        d.pageviews++;
+        if(!d.visitors.includes(vid)&&d.visitors.length<5000)d.visitors.push(vid);
+        if(newSession){d.sessions++;d.devices[device]=(d.devices[device]||0)+1;
+          d.sources[src]=(d.sources[src]||0)+1}
+      }
+      else if(type==="copy"){d.copies++;
+        if(data&&data.id!=null)d.copiesBy[data.id]=(d.copiesBy[data.id]||0)+1;
+        if(data&&data.cat)d.cats[data.cat]=(d.cats[data.cat]||0)+1;}
+      else if(type==="share")d.shares++;
+      else if(type==="save")d.saves++;
+      else if(type==="view"){d.views++;if(data&&data.cat)d.cats[data.cat]=(d.cats[data.cat]||0)+0;}
+      else if(type==="search")d.searches++;
+      else if(type==="builder")d.builder++;
+      else if(type==="caption")d.captions++;
+      // keep last 90 days
+      const keys=Object.keys(stats).sort();
+      while(keys.length>90)delete stats[keys.shift()];
+      store.set("stats",stats);
+      sendFirebase(type,data);
+    }catch(e){}
+  };
+  aphTrack("pageview");
+  const promptOf=id=>PROMPTS.find(x=>x.id==id);
+  document.addEventListener("click",e=>{
+    const cp=e.target.closest("[data-copy]");
+    if(cp){const p=promptOf(cp.dataset.copy);aphTrack("copy",p?{id:p.id,cat:p.cat}:{});return}
+    const sv=e.target.closest("[data-save]");
+    if(sv){aphTrack("save",{id:+sv.dataset.save});return}
+    const op=e.target.closest("[data-open]");
+    if(op){const p=promptOf(op.dataset.open);aphTrack("view",p?{id:p.id,cat:p.cat}:{});return}
+    const id=e.target.closest("[id]")&&e.target.closest("[id]").id;
+    if(id==="mCopy"&&current)aphTrack("copy",{id:current.id,cat:current.cat});
+    else if(id==="mShare")aphTrack("share",current?{id:current.id,cat:current.cat}:{});
+    else if(id==="challengeCopy")aphTrack("copy",{id:challenge.id,cat:challenge.cat});
+    else if(id==="bCopy"||id==="bBuild"||id==="bSurprise")aphTrack("builder");
+    else if(id==="cCopy"||id==="cGen")aphTrack("caption");
+    else if(id==="i2pCopy")aphTrack("copy",{});
+  },true);
+  let searchCounted=false;
+  const qEl=document.querySelector("#q");
+  if(qEl)qEl.addEventListener("input",()=>{if(!searchCounted&&qEl.value.trim().length>=2){searchCounted=true;aphTrack("search")}});
+})();
 renderAll();
 </script></body></html>
